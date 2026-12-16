@@ -24,7 +24,7 @@ Công thức: Tổng ưu đãi = Giá bán × (mở bán + KHTT + mua sỉ + CK 
 ## Sửa chính sách
 Diện tích mặc định theo loại: bảng `TYPES`. Khi CĐT ra chính sách chính thức: sửa bảng `METHODS` ở đầu phần script trong `index.html` (tỷ lệ từng đợt, CK), và `DEF_VBTT`, `DEF_HDMB`, `DEF_BG` (ngày mặc định).
 
-Phiếu ảnh tự giãn hàng theo chỗ trống (tối đa khổ A4, dư thì cắt bớt cho gọn); Excel vừa 1 trang A4; tông màu theo bộ nhận diện dự án (vàng ánh kim như bao thư dự án #cdb274; web kiểu GSL: thanh trên đậm #4a3b1f, nền nhạt, khung trắng).
+Phiếu ảnh: bảng tiến độ giãn rộng cho dễ đọc, dư khoảng trắng thì cắt bớt (không cố định khổ A4); ưu đãi 0% không ghi; số quan trọng (giá sau ưu đãi, còn phải TT Đợt 1, các đợt từ 10%) tô vàng. Nút Tải PDF khi chọn cả 7 PTTT, nút Tải ảnh dưới từng ảnh. Excel vừa 1 trang A4; tông màu theo bộ nhận diện dự án (vàng ánh kim như bao thư dự án #cdb274; web kiểu GSL: thanh trên đậm #4a3b1f, nền nhạt, khung trắng).
 
 ## Cập nhật web (để điện thoại tự lấy bản mới)
 Mỗi lần sửa web, đổi chuỗi `VERSION` trong `index.html` và nội dung file `version.txt` thành cùng một giá trị mới (ví dụ `20261217a`). Trang đang mở trên điện thoại sẽ tự tải lại bản mới trong vòng 30 giây hoặc khi mở lại trang.

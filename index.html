@@ -11,6 +11,7 @@
 /* Web: bố cục màu như web GSL – thanh trên đậm (đồng sẫm), nền dưới nhạt, khung nhập nền trắng.
    Phiếu: vàng ánh kim như bao thư Happy One Elite (#cdb274). */
 :root{--brand:#7a6331;--brand2:#5c4a24;--gold:#cdb274;--cream:#f6f1e4;--soft:#f4ecda;--ink:#2e2619;--muted:#7d7160;--line:#e9e0cc}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:linear-gradient(#f3ecdc,#faf7f0);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 header{background:#4a3b1f;color:#fff;padding:22px 20px 20px;border-bottom:4px solid var(--gold)}
@@ -26,10 +27,14 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .msg.err{color:#b00020}.msg.ok{color:#1b7a3a}.msg.warn{color:#9a6400}
 details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0}
-.sumv{font-weight:400;color:#8a7a55;font-size:12.5px}
+.sumv{font-weight:400;color:#8a7a55;font-size:13px}
+summary.mini{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#moreOpt{margin-top:10px;padding-top:4px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
 @media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.btns.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+button.small{min-height:44px;font-size:15px;margin-top:8px}
 button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--brand);border:0;border-radius:12px;min-height:50px;cursor:pointer;width:100%}
 button:disabled{background:#d8cdb9;cursor:default}
 button:not(:disabled):active{background:var(--brand2)}
@@ -59,6 +64,9 @@ button:not(:disabled):active{background:var(--brand2)}
 .ptg .two{display:grid;grid-template-columns:37% 1fr;gap:14px}
 .ptg table{width:100%;border-collapse:collapse;table-layout:fixed}
 .ptg td,.ptg th{border:1px solid #d9c89e;padding:calc(1.6px + var(--ex,0px)) 6px;vertical-align:middle;line-height:1.16}
+.ptg table.pay td,.ptg table.pay th{padding-top:calc(1.6px + var(--ex2,0px));padding-bottom:calc(1.6px + var(--ex2,0px))}
+.ptg td.hi{background:#ffe9a3!important;font-weight:700}
+.ptg .tot td.r,.ptg .big td.r{font-size:15px}
 .ptg th{background:#f1e5c6;font-weight:700;text-align:center;color:#3b2f17}
 .ptg .v{background:#fdfaf2}
 .ptg .k{background:#f8f1df;font-weight:700}
@@ -68,8 +76,8 @@ button:not(:disabled):active{background:var(--brand2)}
 .ptg .grp td{background:#f8f1df;font-weight:700;color:#8a6c2e}
 .ptg .sm{font-size:11.5px;font-style:italic}
 .ptg .nh{color:#d00000}.ptg .cdt{color:#2f7d1e}
-.ptg .note{font-size:11.5px;font-style:italic;margin-top:6px;line-height:1.35}
-.ptg .lg{font-size:11.5px;display:flex;gap:16px;margin-top:5px}
+.ptg .note{font-size:10px;font-style:italic;margin-top:5px;line-height:1.3;color:#6b5a3a}
+.ptg .lg{font-size:11px;display:flex;gap:16px;margin-top:5px}
 .ptg .ft{border-top:1px solid #cdb274;padding-top:5px;font-size:11px;color:#8a7a5a;text-align:center}
 </style>
 </head>
@@ -87,10 +95,10 @@ button:not(:disabled):active{background:var(--brand2)}
         <input id="code" placeholder="Ví dụ: EA.08.05" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
       <div><label for="area">Diện tích tim tường (m²)</label>
         <input id="area" inputmode="decimal" placeholder="Ví dụ: 36"></div>
-      <div><label for="unit">Đơn giá (triệu/m²)</label>
-        <input id="unit" inputmode="decimal" placeholder="Ví dụ: 62,5"></div>
       <div><label for="dttt">Diện tích thông thủy (m²)</label>
         <input id="dttt" inputmode="decimal" placeholder="Không bắt buộc"></div>
+      <div><label for="unit">Đơn giá (triệu/m²)</label>
+        <input id="unit" inputmode="decimal" placeholder="Ví dụ: 62,5"></div>
     </div>
     <div class="hint">Chọn loại sản phẩm thì diện tích tự điền theo mặc định (thông thủy = tim tường − 4 m² với 1PN, − 6 m² với 2PN), có thể sửa lại.</div>
     <div id="price" class="price">Nhập diện tích và đơn giá để ra giá bán</div>
@@ -110,7 +118,7 @@ button:not(:disabled):active{background:var(--brand2)}
     </div>
 
     <details id="moreOpt">
-      <summary>Đặt chỗ · Mua sỉ · Khách hàng thân thiết <span id="moreSum" class="sumv"></span></summary>
+      <summary class="mini">Đặt chỗ · Mua sỉ · KHTT <span id="moreSum" class="sumv"></span></summary>
       <div class="grid2">
         <div><label for="datcho">Tiền đặt chỗ (VND)</label>
           <input id="datcho" inputmode="numeric" value="50.000.000"></div>
@@ -121,18 +129,10 @@ button:not(:disabled):active{background:var(--brand2)}
       </div>
     </details>
 
-    <details>
-      <summary>Tùy chọn thêm (không bắt buộc)</summary>
-      <div class="grid2">
-        <div><label for="dVbtt">Ngày ký VBTT</label><input id="dVbtt" type="date"></div>
-        <div><label for="dHdmb">Ngày ký HĐMB (dự kiến)</label><input id="dHdmb" type="date"></div>
-        <div><label for="bgiao">Bàn giao nhà (dự kiến)</label><input id="bgiao"></div>
-      </div>
-      <div class="hint">Mặc định theo phiếu của CĐT.</div>
-    </details>
 
     <div class="btns">
       <button id="bPng" disabled>Lưu ảnh</button>
+      <button id="bPdf" disabled hidden>Tải PDF</button>
       <button id="bXls" disabled>Tải Excel</button>
     </div>
   </section>
@@ -152,6 +152,7 @@ button:not(:disabled):active{background:var(--brand2)}
 <div id="stage"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
 /* =====================================================================
@@ -166,7 +167,7 @@ button:not(:disabled):active{background:var(--brand2)}
    ===================================================================== */
 // Phiên bản web: mỗi lần sửa web, đổi chuỗi này VÀ nội dung file version.txt cho giống nhau
 // → điện thoại đang mở bản cũ tự tải lại bản mới (trong vòng 30 giây hoặc khi mở lại trang).
-const VERSION = '20261216e';
+const VERSION = '20261216f';
 const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
@@ -223,8 +224,7 @@ function readInput(){
     dttt:num($('dttt').value),
     ksnv:+$('ksnv').value, mb, pql:$('pql').value==='1',
     datCho:+String($('datcho').value).replace(/\D/g,'')||0, khtt:+$('khtt').value, si:+$('si').value,
-    dVbtt:parseDate($('dVbtt').value||DEF_VBTT), dHdmb:parseDate($('dHdmb').value||DEF_HDMB),
-    bgiao:$('bgiao').value.trim()||DEF_BG,
+    dVbtt:parseDate(DEF_VBTT), dHdmb:parseDate(DEF_HDMB), bgiao:DEF_BG,
   };
 }
 function quote(inp, m){
@@ -280,12 +280,13 @@ function infoRows(q){
 }
 function promoRows(q){
   const i=q.inp, m=q.m, a=x=>x?money(q.D10*x):'-';
-  return [['Ưu đãi ngày mở bán',pct(i.mb),a(i.mb)],
-    ['Khách hàng thân thiết',pct(i.khtt),a(i.khtt)],
-    ['Mua sỉ',pct(i.si),a(i.si)],
-    ['Theo tiến độ thanh toán',typeof m.ck==='number'?pct(m.ck):m.ck,a(q.ckT)],
-    ['Tặng phí quản lý (20.000đ/m² TT/tháng)',i.pql?(i.dttt?'12 tháng':'Thiếu DTTT'):'-',q.pql?money(q.pql):'-'],
-    ['Khảo sát nguyện vọng (trừ vào Đợt 1)','',i.ksnv?money(i.ksnv):'-']];
+  // chỉ ghi các ưu đãi có áp dụng (bỏ dòng 0% / không áp dụng)
+  return [i.mb&&['Ưu đãi ngày mở bán',pct(i.mb),a(i.mb)],
+    i.khtt&&['Khách hàng thân thiết',pct(i.khtt),a(i.khtt)],
+    i.si&&['Mua sỉ',pct(i.si),a(i.si)],
+    (q.ckT||typeof m.ck!=='number')&&['Theo tiến độ thanh toán',typeof m.ck==='number'?pct(m.ck):m.ck,a(q.ckT)],
+    q.pql&&['Tặng phí quản lý (20.000đ/m² TT/tháng)','12 tháng',money(q.pql)],
+    i.ksnv&&['Khảo sát nguyện vọng (trừ vào Đợt 1)','',money(i.ksnv)]].filter(Boolean);
 }
 function notesOf(q){
   const m=q.m, n=[];
@@ -297,6 +298,7 @@ function notesOf(q){
 }
 
 /* ================= VẼ PHIẾU (HTML, khổ A4) ================= */
+const BIG=0.10;   // đợt thanh toán từ 10% trở lên được tô nổi
 function sheetHTML(q){
   const m=q.m;
   const cls=w=>w==='nh'?'nh':w==='cdt'?'cdt':'';
@@ -314,25 +316,25 @@ function sheetHTML(q){
     <table><colgroup><col style="width:50%"><col style="width:20%"><col></colgroup>
     <tr><th>Chính sách</th><th>Tỷ lệ</th><th>Số tiền</th></tr>
     ${promoRows(q).map(([t,p,a])=>`<tr><td>${t}</td><td class="c v">${esc(p)}</td><td class="r v">${a}</td></tr>`).join('')}
-    <tr class="hl"><td colspan="2">Tổng ưu đãi trừ vào giá</td><td class="r">${money(q.uuDai)}</td></tr>
-    <tr><td colspan="2">Giá sau ưu đãi (chưa VAT)</td><td class="r b">${money(q.P)}</td></tr>
+    <tr class="hl"><td colspan="2">Tổng ưu đãi trừ vào giá</td><td class="r hi">${money(q.uuDai)}</td></tr>
+    <tr class="b big"><td colspan="2">Giá sau ưu đãi (chưa VAT)</td><td class="r hi">${money(q.P)}</td></tr>
     <tr><td colspan="2">Thuế VAT tạm tính (10%)</td><td class="r">${money(q.vat)}</td></tr>
     <tr><td colspan="2">Kinh phí bảo trì (2%)</td><td class="r">${money(q.kpbt)}</td></tr>
     <tr class="tot"><td colspan="2">TỔNG GIÁ GỒM VAT + KPBT</td><td class="r">${money(q.TT)}</td></tr>
     </table></div></div>
 
   <div class="sec">III. TIẾN ĐỘ THANH TOÁN</div>
-  <table><colgroup><col style="width:9%"><col style="width:48%"><col style="width:12%"><col style="width:10%"><col></colgroup>
+  <table class="pay"><colgroup><col style="width:9%"><col style="width:48%"><col style="width:12%"><col style="width:10%"><col></colgroup>
    <tr><th>Đợt</th><th>Thời gian dự kiến</th><th>Ngày</th><th>Tỷ lệ</th><th>Số tiền</th></tr>
    <tr class="grp"><td colspan="5">GIAI ĐOẠN VBTT – tính trên giá chưa VAT</td></tr>`;
   if(q.datCho) h+=`<tr><td class="c">Đặt chỗ</td><td>Nộp tiền đặt chỗ (được tính vào Đợt 1)</td><td class="c"></td><td class="c v"></td><td class="r v">${money(q.datCho)}</td></tr>`;
   for(const v of q.vb){
     const subs=[...(v.datCho?[['Trừ tiền đặt chỗ đã nộp',-v.datCho]]:[]),...(v.ksnv?[['Trừ ưu đãi khảo sát nguyện vọng',-v.ksnv]]:[])];
     const n=subs.length?subs.length+2:1;
-    h+=`<tr><td class="c"${n>1?` rowspan="${n}"`:''}>Đợt ${v.no}</td><td>${v.time}</td><td class="c"${n>1?` rowspan="${n}"`:''}>${v.date}</td><td class="c v">${pct(v.p)}</td><td class="r v">${money(v.amt)}</td></tr>`;
+    h+=`<tr><td class="c"${n>1?` rowspan="${n}"`:''}>Đợt ${v.no}</td><td>${v.time}</td><td class="c"${n>1?` rowspan="${n}"`:''}>${v.date}</td><td class="c v">${pct(v.p)}</td><td class="r ${v.p>=BIG&&!subs.length?'hi':'v'}">${money(v.amt)}</td></tr>`;
     if(subs.length){
       for(const [t,a] of subs) h+=`<tr><td class="sm">${t}</td><td class="v"></td><td class="r v">-${money(-a)}</td></tr>`;
-      h+=`<tr class="b"><td>Còn phải thanh toán Đợt ${v.no}</td><td class="v"></td><td class="r v">${money(v.amt-(v.datCho||0)-(v.ksnv||0))}</td></tr>`;
+      h+=`<tr class="b"><td>Còn phải thanh toán Đợt ${v.no}</td><td class="v"></td><td class="r hi">${money(v.amt-(v.datCho||0)-(v.ksnv||0))}</td></tr>`;
     }
   }
   h+=`<tr class="hl"><td colspan="3">Tổng giai đoạn VBTT${q.ksnv?' (đã trừ KSNV)':''}</td><td class="c">${pct(q.vbP)}</td><td class="r">${money(q.vbPay)}</td></tr>
@@ -344,11 +346,11 @@ function sheetHTML(q){
         h+=`<tr>${j?'':`<td class="c" rowspan="${n}">Đợt ${row.no}</td>`}
           <td class="${cls(s.who)}">${j?'':`${row.time}: `}<span class="sm">${s.label}</span></td>
           ${j?'':`<td class="c" rowspan="${n}">${esc(row.date)}</td>`}
-          <td class="c v ${cls(s.who)}">${s.p!=null?pct(s.p):''}</td><td class="r v ${cls(s.who)}">${money(s.amt)}</td></tr>`;
+          <td class="c v ${cls(s.who)}">${s.p!=null?pct(s.p):''}</td><td class="r ${s.p>=BIG&&!s.kp?'hi':'v'} ${cls(s.who)}">${money(s.amt)}</td></tr>`;
       });
     } else {
       h+=`<tr><td class="c">Đợt ${row.no}</td><td class="${cls(row.who)}">${row.time}${wl(row)}</td><td class="c">${esc(row.date)}</td>
-        <td class="c v ${cls(row.who)}">${pct(row.p)}</td><td class="r v ${cls(row.who)}">${money(row.amt)}</td></tr>`;
+        <td class="c v ${cls(row.who)}">${pct(row.p)}</td><td class="r ${row.p>=BIG?'hi':'v'} ${cls(row.who)}">${money(row.amt)}</td></tr>`;
     }
   }
   h+=`<tr class="tot"><td colspan="3">TỔNG THANH TOÁN${q.ksnv?' (ĐÃ TRỪ ƯU ĐÃI KSNV)':''}</td><td class="c">${pct(q.totP)}</td><td class="r">${money(q.totAmt)}</td></tr></table>`;
@@ -373,7 +375,6 @@ const setArea=()=>{ const a=TYPES.find(t=>t[0]===$('type').value)?.[1]; if(a) $(
 $('type').addEventListener('change',setArea); $('area').addEventListener('input',setTT); setArea();
 $('mb').addEventListener('change',()=>{ $('mbX').hidden=$('mb').value!=='x'; if(!$('mbX').hidden) $('mbX').focus(); });
 $('datcho').addEventListener('blur',()=>{ const v=+$('datcho').value.replace(/\D/g,''); $('datcho').value=v?v.toLocaleString('de-DE'):'0'; });
-$('dVbtt').value=DEF_VBTT; $('dHdmb').value=DEF_HDMB; $('bgiao').placeholder=DEF_BG;
 
 let current=null, renderTok=0, timer=null;
 function setMsg(t,c){ $('msg').textContent=t||''; $('msg').className='msg '+(c||''); }
@@ -382,10 +383,11 @@ for(const el of document.querySelectorAll('main input, main select')) el.addEven
 
 function update(){
   const inp=readInput();
-  $('moreSum').textContent='('+[inp.datCho?'đặt chỗ '+money(inp.datCho):'không đặt chỗ',
+  $('moreSum').textContent='('+[inp.datCho?(inp.datCho%1e6?money(inp.datCho):inp.datCho/1e6+'tr'):'0đ',
     inp.si?'sỉ '+pct(inp.si):'', inp.khtt?'KHTT '+pct(inp.khtt):''].filter(Boolean).join(' · ')+')';
   const ok=inp.price!=null;
-  $('bPng').disabled=$('bXls').disabled=!ok;
+  $('bPng').disabled=$('bXls').disabled=$('bPdf').disabled=!ok;
+  const isAll=sel.value===ALL; $('bPdf').hidden=!isAll; document.querySelector('.btns').classList.toggle('three',isAll);
   if(!ok){
     $('price').textContent = !inp.area&&!inp.unitTr ? 'Nhập diện tích và đơn giá để ra giá bán'
       : !inp.area ? 'Còn thiếu diện tích tim tường' : 'Còn thiếu đơn giá (triệu/m²)';
@@ -418,19 +420,19 @@ function update(){
   renderPreview(current);
 }
 
-/* Giãn hàng theo khoảng trống: tối đa A4 (1273px), dư thì cắt đi */
-const A4H=1273, EX_MAX=3.5;
+/* Giãn hàng: bảng trên giãn nhẹ, bảng tiến độ giãn rõ cho dễ nhìn; dư thì cắt (không cố định khổ A4) */
+const A4H=1273, EX1=1.5, EX2_MIN=3, EX2_MAX=6.5;
 function layoutSheet(el){
-  el.style.setProperty('--ex','0px');
-  const h=el.offsetHeight, n=el.querySelectorAll('tr').length||1;
-  let ex=Math.max(0,Math.min(EX_MAX,(A4H-h)/(2*n)));
-  el.style.setProperty('--ex',ex.toFixed(2)+'px');
-  while(ex>0 && el.offsetHeight>A4H){ ex=Math.max(0,ex-0.25); el.style.setProperty('--ex',ex.toFixed(2)+'px'); }
+  el.style.setProperty('--ex',EX1+'px'); el.style.setProperty('--ex2','0px');
+  const h=el.offsetHeight, n=el.querySelectorAll('table.pay tr').length||1;
+  let ex=Math.max(EX2_MIN,Math.min(EX2_MAX,(A4H-h)/(2*n)));
+  el.style.setProperty('--ex2',ex.toFixed(2)+'px');
+  while(ex>EX2_MIN && el.offsetHeight>A4H){ ex=Math.max(EX2_MIN,ex-0.25); el.style.setProperty('--ex2',ex.toFixed(2)+'px'); }
 }
 async function renderPreview(c){
   const tok=++renderTok, box=$('preview');
   $('previewCard').hidden=false;
-  box.innerHTML=c.quotes.map((q,k)=>`<div class="pv">${c.all?`<h3>${mLabel(q.m)}</h3>`:''}<div class="pvbox" id="pv${k}"><div>${sheetHTML(q)}</div></div></div>`).join('');
+  box.innerHTML=c.quotes.map((q,k)=>`<div class="pv">${c.all?`<h3>${mLabel(q.m)}</h3>`:''}<div class="pvbox" id="pv${k}"><div>${sheetHTML(q)}</div></div><button class="small" data-k="${k}">Tải ảnh${c.all?' '+esc(mLabel(q.m)):''}</button></div>`).join('');
   const fit=()=>{ for(let k=0;k<c.quotes.length;k++){ const b=$('pv'+k); if(!b||b.classList.contains('img')) continue;
     const inner=b.firstElementChild, s=b.clientWidth/900; layoutSheet(inner.firstElementChild); inner.style.transform=`scale(${s})`; b.style.height=inner.offsetHeight*s+'px'; } };
   fit(); window.onresize=fit;
@@ -462,7 +464,7 @@ function makePng(q){
       layoutSheet(el);
       const canvas=await html2canvas(el,{scale:2,backgroundColor:'#fff',logging:false,
         ignoreElements:x=>document.body.contains(x)&&!stage.contains(x)&&!x.contains(stage)});
-      q.png=canvas.toDataURL('image/png');
+      q.png=canvas.toDataURL('image/png'); q.w=canvas.width; q.h=canvas.height;
     } finally { stage.innerHTML=''; q.job=null; }
     return q;
   };
@@ -480,8 +482,8 @@ async function busy(btn, fn){
   finally{ btn.textContent=old; btn.disabled=false; }
 }
 function pngFile(q){ const b=atob(q.png.split(',')[1]), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return new File([u],fileName(q,'png'),{type:'image/png'}); }
-$('bPng').addEventListener('click', async()=>{
-  if(!current) return; const c=current, qs=c.quotes, btn=$('bPng');
+// Điện thoại: mở bảng Chia sẻ → "Lưu hình ảnh" vào album. Máy tính: tải từng ảnh.
+async function saveImages(btn, c, qs){
   if(navigator.canShare && qs.every(q=>q.png)){
     const files=qs.map(pngFile);
     if(navigator.canShare({files})){
@@ -492,7 +494,19 @@ $('bPng').addEventListener('click', async()=>{
   const share=!!navigator.canShare;
   await busy(btn, async()=>{ for(const q of qs){ await makePng(q);
     if(!share){ download(await (await fetch(q.png)).blob(), fileName(q,'png')); await new Promise(r=>setTimeout(r,700)); } } });
-  if(share&&current===c) setMsg('Ảnh đã sẵn sàng – bấm lại "Lưu ảnh" để lưu vào album.','warn');
+  if(share&&current===c) setMsg('Ảnh đã sẵn sàng – bấm lại nút để lưu vào album.','warn');
+}
+$('bPng').addEventListener('click', ()=>{ if(current) saveImages($('bPng'), current, current.quotes); });
+$('preview').addEventListener('click', e=>{ const b=e.target.closest('button[data-k]'); if(b&&current) saveImages(b, current, [current.quotes[+b.dataset.k]]); });
+$('bPdf').addEventListener('click', ()=>{
+  if(!current) return; const c=current;
+  busy($('bPdf'), async()=>{
+    for(const q of c.quotes) await makePng(q);
+    const {jsPDF}=window.jspdf, qs=c.quotes, W=595.28;
+    const doc=new jsPDF({unit:'pt',format:[W,W*qs[0].h/qs[0].w],compress:true});
+    qs.forEach((q,i)=>{ const H=W*q.h/q.w; if(i) doc.addPage([W,H]); doc.addImage(q.png,'PNG',0,0,W,H,undefined,'FAST'); });
+    download(doc.output('blob'), fileName(c.all?null:c.quotes[0],'pdf'));
+  });
 });
 
 /* ================= EXCEL (mỗi phương thức 1 sheet, in vừa 1 trang A4) ================= */
@@ -506,7 +520,7 @@ const LINE={style:'thin',color:{argb:'FFD9C89E'}};
 const BORDER={top:LINE,left:LINE,bottom:LINE,right:LINE};
 const NUM='#,##0', PCT='0.0%';
 // white = màu chữ trên nền vàng (giờ là nâu sẫm cho dễ đọc)
-const C={brand:'FFCDB274',sec:'FF9A7B38',th:'FFF1E5C6',v:'FFFDFAF2',k:'FFF8F1DF',hl:'FFF4EAD0',nh:'FFD00000',cdt:'FF2F7D1E',ink:'FF2E2619',white:'FF3B2F17'};
+const C={hi:'FFFFE9A3',brand:'FFCDB274',sec:'FF9A7B38',th:'FFF1E5C6',v:'FFFDFAF2',k:'FFF8F1DF',hl:'FFF4EAD0',nh:'FFD00000',cdt:'FF2F7D1E',ink:'FF2E2619',white:'FF3B2F17'};
 function addSheet(wb, q, logoId){
   const m=q.m;
   const ws=wb.addWorksheet(m.key,{views:[{showGridLines:false}],
@@ -534,7 +548,7 @@ function addSheet(wb, q, logoId){
   span('A','B',R,'Chính sách',{font:{bold:true},fill:C.th,h:'center'}); span('C','D',R,'Tỷ lệ',{font:{bold:true},fill:C.th,h:'center'}); cell('E',R,'Số tiền',{font:{bold:true},fill:C.th,h:'center'}); R++;
   for(const [t,p,a] of promoRows(q)){ span('A','B',R,t); span('C','D',R,p,{fill:C.v,h:'center'});
     cell('E',R,a==='-'?'-':Number(String(a).replace(/\./g,'')),{fill:C.v,h:'right',fmt:NUM}); R++; }
-  for(const [t,v,st] of [['Tổng ưu đãi trừ vào giá',q.uuDai,{fill:C.hl,font:{bold:true}}],['Giá sau ưu đãi (chưa VAT)',q.P,{font:{bold:true}}],
+  for(const [t,v,st] of [['Tổng ưu đãi trừ vào giá',q.uuDai,{fill:C.hl,font:{bold:true}}],['Giá sau ưu đãi (chưa VAT)',q.P,{fill:C.hi,font:{bold:true}}],
       ['Thuế VAT tạm tính (10%)',q.vat,{}],['Kinh phí bảo trì (2%)',q.kpbt,{}],
       ['TỔNG GIÁ GỒM VAT + KPBT',q.TT,{fill:C.brand,font:{bold:true,color:{argb:C.white}}}]]){
     span('A','D',R,t,st); cell('E',R,amt(v),{...st,h:'right',fmt:NUM}); R++; }
@@ -548,15 +562,15 @@ function addSheet(wb, q, logoId){
   const sum=(t,p,a,st)=>{ span('A','C',R,t,st); cell('D',R,p,{...st,h:'center',fmt:PCT}); cell('E',R,amt(a),{...st,h:'right',fmt:NUM}); R++; };
   grp('GIAI ĐOẠN VBTT – tính trên giá chưa VAT');
   if(q.datCho) line('Đặt chỗ','Nộp tiền đặt chỗ (được tính vào Đợt 1)','','',q.datCho,'kh');
-  for(const v of q.vb){ line('Đợt '+v.no,v.time,v.date,v.p,v.amt,'kh');
+  for(const v of q.vb){ line('Đợt '+v.no,v.time,v.date,v.p,v.amt,'kh'); if(v.p>=BIG&&!v.datCho&&!v.ksnv) ws.getCell('E'+(R-1)).fill=FILL(C.hi);
     if(v.datCho) line('','Trừ tiền đặt chỗ đã nộp','','',-v.datCho,'kh');
     if(v.ksnv) line('','Trừ ưu đãi khảo sát nguyện vọng','','',-v.ksnv,'kh');
-    if(v.datCho||v.ksnv){ line('',`Còn phải thanh toán Đợt ${v.no}`,'','',v.amt-(v.datCho||0)-(v.ksnv||0),'kh'); ws.getCell('B'+(R-1)).font=F({bold:true}); ws.getCell('E'+(R-1)).font=F({bold:true}); } }
+    if(v.datCho||v.ksnv){ line('',`Còn phải thanh toán Đợt ${v.no}`,'','',v.amt-(v.datCho||0)-(v.ksnv||0),'kh'); ws.getCell('B'+(R-1)).font=F({bold:true}); ws.getCell('E'+(R-1)).font=F({bold:true}); ws.getCell('E'+(R-1)).fill=FILL(C.hi); } }
   sum('Tổng giai đoạn VBTT'+(q.ksnv?' (đã trừ KSNV)':''),q.vbP,q.vbPay,{fill:C.hl,font:{bold:true}});
   grp('GIAI ĐOẠN HĐMB – tính trên giá gồm VAT');
   for(const row of q.rows){
-    if(row.subs) row.subs.forEach((s,j)=>line(j?'':'Đợt '+row.no,(j?'':row.time+': ')+s.label,j?'':row.date,s.p==null?'':s.p,s.amt,s.who));
-    else line('Đợt '+row.no,row.time+(row.who!=='kh'?` (${WHO[row.who]})`:''),row.date,row.p,row.amt,row.who);
+    if(row.subs) row.subs.forEach((s,j)=>{ line(j?'':'Đợt '+row.no,(j?'':row.time+': ')+s.label,j?'':row.date,s.p==null?'':s.p,s.amt,s.who); if(s.p>=BIG&&!s.kp) ws.getCell('E'+(R-1)).fill=FILL(C.hi); });
+    else { line('Đợt '+row.no,row.time+(row.who!=='kh'?` (${WHO[row.who]})`:''),row.date,row.p,row.amt,row.who); if(row.p>=BIG) ws.getCell('E'+(R-1)).fill=FILL(C.hi); }
   }
   sum('TỔNG THANH TOÁN'+(q.ksnv?' (ĐÃ TRỪ ƯU ĐÃI KSNV)':''),q.totP,q.totAmt,{fill:C.brand,font:{bold:true,color:{argb:C.white}}});
   if(m.loan){ R++; if(m.key==='VAYLINHHOAT') cell('B',R,'■ CĐT tạm ứng',{font:{color:{argb:C.cdt}},b:false}); cell('C',R,'■ Ngân hàng giải ngân',{font:{color:{argb:C.nh}},b:false}); }
