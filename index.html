@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phiếu báo giá dự kiến Happy One Elite</title>
-<meta name="theme-color" content="#a68b5b">
+<meta name="theme-color" content="#4a3b1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Tông màu dự án (leaflet + logo Happy One Elite): nền kem #f5f1e9, vàng champagne #cfb98a (đậm: #a68b5b), chữ nâu taupe #776855 */
-:root{--brand:#a68b5b;--brand2:#8a7149;--gold:#cfb98a;--cream:#f7f3ec;--soft:#f1e9da;--ink:#5a4d3e;--muted:#9a8c78;--line:#ebe2d2}
+/* Web: bố cục màu như web GSL – thanh trên đậm (đồng sẫm), nền dưới nhạt, khung nhập nền trắng.
+   Phiếu: vàng ánh kim như bao thư Happy One Elite (#cdb274). */
+:root{--brand:#7a6331;--brand2:#5c4a24;--gold:#cdb274;--cream:#f6f1e4;--soft:#f4ecda;--ink:#2e2619;--muted:#7d7160;--line:#e9e0cc}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-header{background:#f5f1e9;color:#776855;padding:22px 20px 18px;border-bottom:3px solid var(--gold)}
-header .brand{font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--brand)}
+body{margin:0;background:linear-gradient(#f3ecdc,#faf7f0);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+header{background:#4a3b1f;color:#fff;padding:22px 20px 20px;border-bottom:4px solid var(--gold)}
+header .brand{font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--gold)}
 header h1{margin:6px 0 0;font-size:28px;line-height:1.15;font-weight:600}
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.card{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px}
-.card h2{margin:0 0 14px;font-size:22px;line-height:1.2;color:var(--brand2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:22px;line-height:1.2;color:var(--ink)}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-select,input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #e0d4bf;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+select,input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #e2d6bc;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
 select:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .msg{margin-top:8px;font-size:14px;font-weight:600}
 .msg.err{color:#b00020}.msg.ok{color:#1b7a3a}.msg.warn{color:#9a6400}
@@ -46,30 +47,30 @@ button:not(:disabled):active{background:var(--brand2)}
 #stage{position:fixed;left:-20000px;top:0}
 
 /* ===== Phiếu: khổ A4 (900 × 1273 px) ===== */
-.ptg{width:900px;height:1273px;background:#fff;color:#3d342a;font-family:Play,Arial,sans-serif;font-size:12.5px;padding:22px 30px 18px;display:flex;flex-direction:column}
-.ptg .hd{display:flex;align-items:center;border-bottom:2px solid #cfb98a;padding-bottom:8px}
+.ptg{width:900px;height:1273px;background:#fff;color:#2e2619;font-family:Play,Arial,sans-serif;font-size:12.5px;padding:22px 30px 18px;display:flex;flex-direction:column}
+.ptg .hd{display:flex;align-items:center;border-bottom:2px solid #cdb274;padding-bottom:8px}
 .ptg .hd img{width:84px;height:auto}
 .ptg .hd .tt{flex:1;text-align:center;padding-right:84px}
-.ptg .hd h1{margin:0;font-size:25px;font-weight:700;letter-spacing:.04em;color:#a68b5b}
-.ptg .hd .sub{font-size:13.5px;margin-top:2px;color:#776855}
-.ptg .pm{background:#a68b5b;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:5px;margin:8px 0 2px;letter-spacing:.04em}
-.ptg .sec{color:#8a7149;font-weight:700;font-size:13.5px;margin:7px 0 3px;letter-spacing:.02em}
+.ptg .hd h1{margin:0;font-size:25px;font-weight:700;letter-spacing:.04em;color:#a2843f}
+.ptg .hd .sub{font-size:13.5px;margin-top:2px;color:#6b5a3a}
+.ptg .pm{background:#cdb274;color:#3b2f17;text-align:center;font-weight:700;font-size:15px;padding:5px;margin:8px 0 2px;letter-spacing:.04em}
+.ptg .sec{color:#9a7b38;font-weight:700;font-size:13.5px;margin:7px 0 3px;letter-spacing:.02em}
 .ptg .two{display:grid;grid-template-columns:37% 1fr;gap:14px}
 .ptg table{width:100%;border-collapse:collapse;table-layout:fixed}
-.ptg td,.ptg th{border:1px solid #cdbfa4;padding:1.6px 6px;vertical-align:middle;line-height:1.16}
-.ptg th{background:#efe5d1;font-weight:700;text-align:center;color:#5a4d3e}
-.ptg .v{background:#fbf8f2}
-.ptg .k{background:#f7f2e8;font-weight:700}
+.ptg td,.ptg th{border:1px solid #d9c89e;padding:1.6px 6px;vertical-align:middle;line-height:1.16}
+.ptg th{background:#f1e5c6;font-weight:700;text-align:center;color:#3b2f17}
+.ptg .v{background:#fdfaf2}
+.ptg .k{background:#f8f1df;font-weight:700}
 .ptg .r{text-align:right}.ptg .c{text-align:center}.ptg .b{font-weight:700}
-.ptg .hl td{font-weight:700;color:#5a4d3e;background:#f3ebdc}
-.ptg .tot td{font-weight:700;color:#fff;background:#a68b5b;font-size:13.5px}
-.ptg .grp td{background:#f7f2e8;font-weight:700;color:#8a7149}
+.ptg .hl td{font-weight:700;color:#3b2f17;background:#f4ead0}
+.ptg .tot td{font-weight:700;color:#3b2f17;background:#cdb274;font-size:13.5px}
+.ptg .grp td{background:#f8f1df;font-weight:700;color:#8a6c2e}
 .ptg .sm{font-size:11.5px;font-style:italic}
 .ptg .nh{color:#d00000}.ptg .cdt{color:#2f7d1e}
 .ptg .note{font-size:11.5px;font-style:italic;margin-top:6px;line-height:1.35}
 .ptg .lg{font-size:11.5px;display:flex;gap:16px;margin-top:5px}
 .ptg .fill{flex:1}
-.ptg .ft{border-top:1px solid #cfb98a;padding-top:5px;font-size:11px;color:#8a7d6c;text-align:center}
+.ptg .ft{border-top:1px solid #cdb274;padding-top:5px;font-size:11px;color:#8a7a5a;text-align:center}
 </style>
 </head>
 <body>
@@ -161,7 +162,7 @@ button:not(:disabled):active{background:var(--brand2)}
    ===================================================================== */
 // Phiên bản web: mỗi lần sửa web, đổi chuỗi này VÀ nội dung file version.txt cho giống nhau
 // → điện thoại đang mở bản cũ tự tải lại bản mới (trong vòng 30 giây hoặc khi mở lại trang).
-const VERSION = '20261216c';
+const VERSION = '20261216d';
 const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
@@ -480,10 +481,11 @@ async function getLogo(){ if(logoB64) return logoB64;
   logoB64=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(b); });
   return logoB64; }
 const FILL=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
-const LINE={style:'thin',color:{argb:'FFCDBFA4'}};
+const LINE={style:'thin',color:{argb:'FFD9C89E'}};
 const BORDER={top:LINE,left:LINE,bottom:LINE,right:LINE};
 const NUM='#,##0', PCT='0.0%';
-const C={brand:'FFA68B5B',sec:'FF8A7149',th:'FFEFE5D1',v:'FFFBF8F2',k:'FFF7F2E8',hl:'FFF3EBDC',nh:'FFD00000',cdt:'FF2F7D1E',ink:'FF2B2520',white:'FFFFFFFF'};
+// white = màu chữ trên nền vàng (giờ là nâu sẫm cho dễ đọc)
+const C={brand:'FFCDB274',sec:'FF9A7B38',th:'FFF1E5C6',v:'FFFDFAF2',k:'FFF8F1DF',hl:'FFF4EAD0',nh:'FFD00000',cdt:'FF2F7D1E',ink:'FF2E2619',white:'FF3B2F17'};
 function addSheet(wb, q, logoId){
   const m=q.m;
   const ws=wb.addWorksheet(m.key,{views:[{showGridLines:false}],
@@ -498,7 +500,7 @@ function addSheet(wb, q, logoId){
     for(let i=col.indexOf(b);i>=col.indexOf(a);i--) cell(col[i],R,i===col.indexOf(a)?v:undefined,st); };
   const amt=x=>typeof x==='number'?Math.round(x):x;
   ws.addImage(logoId,{tl:{col:0.1,row:0.1},ext:{width:84,height:72}});
-  span('B','E',1,'PHIẾU BÁO GIÁ DỰ KIẾN',{font:{size:20,bold:true,color:{argb:C.brand}},h:'center',b:false});
+  span('B','E',1,'PHIẾU BÁO GIÁ DỰ KIẾN',{font:{size:20,bold:true,color:{argb:'FFA2843F'}},h:'center',b:false});
   span('B','E',2,`Dự án Happy One Elite · Ngày lập phiếu: ${ddmmyyyy(new Date())}`,{h:'center',b:false});
   ws.getRow(1).height=34; ws.getRow(2).height=22; ws.getRow(3).height=10;
   span('A','E',4,'PHƯƠNG THỨC THANH TOÁN: '+mLabel(m),{font:{bold:true,size:12,color:{argb:C.white}},fill:C.brand,h:'center'});
