@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phiếu báo giá dự kiến Happy One Elite</title>
-<meta name="theme-color" content="#776855">
+<meta name="theme-color" content="#a68b5b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Tông màu dự án (leaflet + logo Happy One Elite): kem #f5f1e9, vàng champagne #cfb98a, nâu taupe #776855 */
-:root{--brand:#776855;--brand2:#5e5142;--gold:#cfb98a;--cream:#f5f1e9;--soft:#efe6d4;--ink:#3d352b;--muted:#8a7d6c;--line:#e6dccb}
+/* Tông màu dự án (leaflet + logo Happy One Elite): nền kem #f5f1e9, vàng champagne #cfb98a (đậm: #a68b5b), chữ nâu taupe #776855 */
+:root{--brand:#a68b5b;--brand2:#8a7149;--gold:#cfb98a;--cream:#f7f3ec;--soft:#f1e9da;--ink:#5a4d3e;--muted:#9a8c78;--line:#ebe2d2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-header{background:var(--brand);color:#fff;padding:22px 20px 20px;border-bottom:4px solid var(--gold)}
-header .brand{font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--gold)}
-header h1{margin:6px 0 0;font-size:28px;line-height:1.15}
+header{background:#f5f1e9;color:#776855;padding:22px 20px 18px;border-bottom:3px solid var(--gold)}
+header .brand{font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--brand)}
+header h1{margin:6px 0 0;font-size:28px;line-height:1.15;font-weight:600}
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px}
+.card{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px}
 .card h2{margin:0 0 14px;font-size:22px;line-height:1.2;color:var(--brand2)}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-select,input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9ccb5;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+select,input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #e0d4bf;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
 select:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .msg{margin-top:8px;font-size:14px;font-weight:600}
 .msg.err{color:#b00020}.msg.ok{color:#1b7a3a}.msg.warn{color:#9a6400}
@@ -29,7 +29,7 @@ summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0}
 @media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--brand);border:0;border-radius:12px;min-height:50px;cursor:pointer;width:100%}
-button:disabled{background:#c9bfb0;cursor:default}
+button:disabled{background:#d8cdb9;cursor:default}
 button:not(:disabled):active{background:var(--brand2)}
 .rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rows div span:last-child{font-weight:700;text-align:right}
@@ -46,24 +46,24 @@ button:not(:disabled):active{background:var(--brand2)}
 #stage{position:fixed;left:-20000px;top:0}
 
 /* ===== Phiếu: khổ A4 (900 × 1273 px) ===== */
-.ptg{width:900px;height:1273px;background:#fff;color:#2b2520;font-family:Play,Arial,sans-serif;font-size:12.5px;padding:22px 30px 18px;display:flex;flex-direction:column}
+.ptg{width:900px;height:1273px;background:#fff;color:#3d342a;font-family:Play,Arial,sans-serif;font-size:12.5px;padding:22px 30px 18px;display:flex;flex-direction:column}
 .ptg .hd{display:flex;align-items:center;border-bottom:2px solid #cfb98a;padding-bottom:8px}
-.ptg .hd img{width:96px;height:auto}
-.ptg .hd .tt{flex:1;text-align:center;padding-right:96px}
-.ptg .hd h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.04em;color:#776855}
-.ptg .hd .sub{font-size:14px;margin-top:2px;color:#5e5142}
-.ptg .pm{background:#776855;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:5px;margin:8px 0 2px;letter-spacing:.04em}
-.ptg .sec{color:#776855;font-weight:700;font-size:13.5px;margin:9px 0 4px;letter-spacing:.02em}
+.ptg .hd img{width:84px;height:auto}
+.ptg .hd .tt{flex:1;text-align:center;padding-right:84px}
+.ptg .hd h1{margin:0;font-size:25px;font-weight:700;letter-spacing:.04em;color:#a68b5b}
+.ptg .hd .sub{font-size:13.5px;margin-top:2px;color:#776855}
+.ptg .pm{background:#a68b5b;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:5px;margin:8px 0 2px;letter-spacing:.04em}
+.ptg .sec{color:#8a7149;font-weight:700;font-size:13.5px;margin:7px 0 3px;letter-spacing:.02em}
 .ptg .two{display:grid;grid-template-columns:37% 1fr;gap:14px}
 .ptg table{width:100%;border-collapse:collapse;table-layout:fixed}
-.ptg td,.ptg th{border:1px solid #b9ab92;padding:2px 6px;vertical-align:middle;line-height:1.2}
-.ptg th{background:#e9dfc8;font-weight:700;text-align:center;color:#4a3f33}
-.ptg .v{background:#faf7f1}
-.ptg .k{background:#f5f1e9;font-weight:700}
+.ptg td,.ptg th{border:1px solid #cdbfa4;padding:1.6px 6px;vertical-align:middle;line-height:1.16}
+.ptg th{background:#efe5d1;font-weight:700;text-align:center;color:#5a4d3e}
+.ptg .v{background:#fbf8f2}
+.ptg .k{background:#f7f2e8;font-weight:700}
 .ptg .r{text-align:right}.ptg .c{text-align:center}.ptg .b{font-weight:700}
-.ptg .hl td{font-weight:700;color:#5e5142;background:#efe6d4}
-.ptg .tot td{font-weight:700;color:#fff;background:#776855;font-size:13.5px}
-.ptg .grp td{background:#f5f1e9;font-weight:700;color:#776855}
+.ptg .hl td{font-weight:700;color:#5a4d3e;background:#f3ebdc}
+.ptg .tot td{font-weight:700;color:#fff;background:#a68b5b;font-size:13.5px}
+.ptg .grp td{background:#f7f2e8;font-weight:700;color:#8a7149}
 .ptg .sm{font-size:11.5px;font-style:italic}
 .ptg .nh{color:#d00000}.ptg .cdt{color:#2f7d1e}
 .ptg .note{font-size:11.5px;font-style:italic;margin-top:6px;line-height:1.35}
@@ -108,6 +108,10 @@ button:not(:disabled):active{background:var(--brand2)}
         <select id="ksnv"><option value="50000000">50.000.000</option><option value="37500000" selected>37.500.000</option><option value="25000000">25.000.000</option><option value="12500000">12.500.000</option><option value="0">Không áp dụng</option></select></div>
       <div><label for="khtt">Ưu đãi khách hàng thân thiết</label>
         <select id="khtt"><option value="0">Không áp dụng</option><option value="0.005">0,5% (sở hữu 1 SP)</option><option value="0.0075">0,75% (2–3 SP)</option><option value="0.01">1,0% (4–5 SP)</option><option value="0.015">1,5% (6+ SP)</option></select></div>
+      <div><label for="pql">Ưu đãi phí quản lý</label>
+        <select id="pql"><option value="1">Tặng 12 tháng (20.000đ × DTTT × 12)</option><option value="0">Không áp dụng</option></select></div>
+      <div><label for="datcho">Tiền đặt chỗ (VND)</label>
+        <input id="datcho" inputmode="numeric" value="50.000.000"></div>
       <div><label for="si">Ưu đãi mua sỉ</label>
         <select id="si"><option value="0">Không áp dụng</option><option value="0.005">0,5% (2 SP)</option><option value="0.01">1,0% (3–4 SP)</option><option value="0.015">1,5% (5–6 SP)</option><option value="0.02">2,0% (7+ SP)</option></select></div>
     </div>
@@ -155,9 +159,10 @@ button:not(:disabled):active{background:var(--brand2)}
    - gcn: đợt 26 (thông báo nộp hồ sơ làm GCN)
    Muốn sửa chính sách: sửa trực tiếp bảng dưới đây.
    ===================================================================== */
-const DEF_VBTT = '2026-12-31', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
+const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
+const PQL_THANG = 20000, PQL_SO_THANG = 12;   // ưu đãi phí quản lý: 20.000đ × DT thông thủy × 12 tháng, trừ vào giá bán
 // Loại sản phẩm và diện tích tim tường mặc định (m²); null = không tự điền
 const TYPES = [['1PN',36],['1PN+',61],['2PN',70],['2PN-SV',70],['2PN+ / 3PN',105],
                ['OT',null],['Space Villa',null],['Shop',null],['TMDV-VP',null]];
@@ -208,7 +213,8 @@ function readInput(){
     code:$('code').value.trim().toUpperCase(), type:$('type').value,
     area, unitTr, price: area&&unitTr ? Math.round(area*unitTr*1e6) : null,
     dttt:num($('dttt').value), dtsv:num($('dtsv').value),
-    ksnv:+$('ksnv').value, mb, khtt:+$('khtt').value, si:+$('si').value,
+    ksnv:+$('ksnv').value, mb, pql:$('pql').value==='1',
+    datCho:+String($('datcho').value).replace(/\D/g,'')||0, khtt:+$('khtt').value, si:+$('si').value,
     dVbtt:parseDate($('dVbtt').value||DEF_VBTT), dHdmb:parseDate($('dHdmb').value||DEF_HDMB),
     bgiao:$('bgiao').value.trim()||DEF_BG,
   };
@@ -216,7 +222,8 @@ function readInput(){
 function quote(inp, m){
   const D10=inp.price;
   const ckT = typeof m.ck==='number' ? m.ck : 0;
-  const uuDai = D10*(inp.mb+inp.khtt+inp.si+ckT);      // tổng ưu đãi trừ vào giá
+  const pql = inp.pql&&inp.dttt ? Math.round(PQL_THANG*inp.dttt*PQL_SO_THANG) : 0;   // tặng phí quản lý
+  const uuDai = D10*(inp.mb+inp.khtt+inp.si+ckT)+pql;  // tổng ưu đãi trừ vào giá
   const P = D10-uuDai;                                 // giá sau ưu đãi
   const vat = P*VAT, kpbt = P*KPBT;
   const T = P+vat;                                     // chưa KPBT
@@ -227,6 +234,8 @@ function quote(inp, m){
   const vbP = m.vbtt.reduce((a,b)=>a+b,0), vbAmt=P*vbP;
   // ưu đãi KSNV trừ thẳng vào đợt 1 giai đoạn VBTT (VAT vẫn tính trên giá, không đổi)
   const ksnv = Math.min(inp.ksnv, vb[0].amt); vb[0].ksnv = ksnv;
+  // tiền đặt chỗ đã nộp trước: tính vào Đợt 1 (Đợt 1 chỉ thu phần còn lại)
+  const datCho = Math.min(inp.datCho, vb[0].amt-ksnv); vb[0].datCho = datCho;
   const vbPay = vbAmt-ksnv;
   // giai đoạn HĐMB
   const rows=[]; let no=1, prevOrig=1;
@@ -251,7 +260,7 @@ function quote(inp, m){
   // tổng (không tính phần CĐT tạm ứng – khách hoàn ứng lại ở các đợt sau)
   let hP=0, hAmt=0;
   for(const row of rows) for(const s of (row.subs||[row])){ if(s.who==='cdt') continue; hAmt+=s.amt; if(s.p!=null&&!s.kp) hP+=s.p; }
-  return {m, inp, D10, ckT, uuDai, P, vat, kpbt, T, TT, vb, vbP, vbAmt, rows, ksnv, vbPay,
+  return {m, inp, D10, ckT, pql, datCho, uuDai, P, vat, kpbt, T, TT, vb, vbP, vbAmt, rows, ksnv, vbPay,
     totP:Math.round((vbP+hP)*1e6)/1e6, totAmt:vbPay+hAmt};
 }
 // các dòng thông tin căn hộ và ưu đãi (dùng chung cho ảnh và Excel)
@@ -268,6 +277,7 @@ function promoRows(q){
     ['Khách hàng thân thiết',pct(i.khtt),a(i.khtt)],
     ['Mua sỉ',pct(i.si),a(i.si)],
     ['Theo tiến độ thanh toán',typeof m.ck==='number'?pct(m.ck):m.ck,a(q.ckT)],
+    ['Tặng phí quản lý (20.000đ/m² TT/tháng)',i.pql?(i.dttt?'12 tháng':'Thiếu DTTT'):'-',q.pql?money(q.pql):'-'],
     ['Khảo sát nguyện vọng (trừ vào Đợt 1)','',i.ksnv?money(i.ksnv):'-']];
 }
 function notesOf(q){
@@ -308,9 +318,15 @@ function sheetHTML(q){
   <table><colgroup><col style="width:9%"><col style="width:48%"><col style="width:12%"><col style="width:10%"><col></colgroup>
    <tr><th>Đợt</th><th>Thời gian dự kiến</th><th>Ngày</th><th>Tỷ lệ</th><th>Số tiền</th></tr>
    <tr class="grp"><td colspan="5">GIAI ĐOẠN VBTT – tính trên giá chưa VAT</td></tr>`;
+  if(q.datCho) h+=`<tr><td class="c">Đặt chỗ</td><td>Nộp tiền đặt chỗ (được tính vào Đợt 1)</td><td class="c"></td><td class="c v"></td><td class="r v">${money(q.datCho)}</td></tr>`;
   for(const v of q.vb){
-    h+=`<tr><td class="c"${v.ksnv?' rowspan="2"':''}>Đợt ${v.no}</td><td>${v.time}</td><td class="c"${v.ksnv?' rowspan="2"':''}>${v.date}</td><td class="c v">${pct(v.p)}</td><td class="r v">${money(v.amt)}</td></tr>`;
-    if(v.ksnv) h+=`<tr><td class="sm">Trừ ưu đãi khảo sát nguyện vọng</td><td class="v"></td><td class="r v">-${money(v.ksnv)}</td></tr>`;
+    const subs=[...(v.datCho?[['Trừ tiền đặt chỗ đã nộp',-v.datCho]]:[]),...(v.ksnv?[['Trừ ưu đãi khảo sát nguyện vọng',-v.ksnv]]:[])];
+    const n=subs.length?subs.length+2:1;
+    h+=`<tr><td class="c"${n>1?` rowspan="${n}"`:''}>Đợt ${v.no}</td><td>${v.time}</td><td class="c"${n>1?` rowspan="${n}"`:''}>${v.date}</td><td class="c v">${pct(v.p)}</td><td class="r v">${money(v.amt)}</td></tr>`;
+    if(subs.length){
+      for(const [t,a] of subs) h+=`<tr><td class="sm">${t}</td><td class="v"></td><td class="r v">-${money(-a)}</td></tr>`;
+      h+=`<tr class="b"><td>Còn phải thanh toán Đợt ${v.no}</td><td class="v"></td><td class="r v">${money(v.amt-(v.datCho||0)-(v.ksnv||0))}</td></tr>`;
+    }
   }
   h+=`<tr class="hl"><td colspan="3">Tổng giai đoạn VBTT${q.ksnv?' (đã trừ KSNV)':''}</td><td class="c">${pct(q.vbP)}</td><td class="r">${money(q.vbPay)}</td></tr>
    <tr class="grp"><td colspan="5">GIAI ĐOẠN HĐMB – tính trên giá gồm VAT</td></tr>`;
@@ -343,6 +359,7 @@ $('type').innerHTML = TYPES.map(([t,a])=>`<option value="${t}">${t}${a?` – ${a
 const setArea=()=>{ const a=TYPES.find(t=>t[0]===$('type').value)?.[1]; if(a) $('area').value=a; };
 $('type').addEventListener('change',setArea); setArea();
 $('mb').addEventListener('change',()=>{ $('mbX').hidden=$('mb').value!=='x'; if(!$('mbX').hidden) $('mbX').focus(); });
+$('datcho').addEventListener('blur',()=>{ const v=+$('datcho').value.replace(/\D/g,''); $('datcho').value=v?v.toLocaleString('de-DE'):'0'; });
 $('dVbtt').value=DEF_VBTT; $('dHdmb').value=DEF_HDMB; $('bgiao').placeholder=DEF_BG;
 
 let current=null, renderTok=0, timer=null;
@@ -361,7 +378,8 @@ function update(){
     $('previewCard').hidden=true; current=null; setMsg(''); return;
   }
   $('price').textContent=`Giá bán = ${m2(inp.area)} m² tim tường × ${dec(inp.unitTr)} triệu = ${money(inp.price)} đ (chưa VAT, chưa KPBT)`;
-  setMsg(inp.unitTr>1000?'Đơn giá nhập theo triệu/m² (ví dụ 62,5) – kiểm tra lại.':'', 'warn');
+  setMsg(inp.unitTr>1000?'Đơn giá nhập theo triệu/m² (ví dụ 62,5) – kiểm tra lại.'
+    : inp.pql&&!inp.dttt ? 'Nhập diện tích thông thủy để tính ưu đãi 12 tháng phí quản lý.' : '', 'warn');
   const all=sel.value===ALL;
   const qs=(all?METHODS:METHODS.filter(m=>m.key===sel.value)).map(m=>quote(inp,m));
   current={inp, quotes:qs, all};
@@ -459,10 +477,10 @@ async function getLogo(){ if(logoB64) return logoB64;
   logoB64=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(b); });
   return logoB64; }
 const FILL=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
-const LINE={style:'thin',color:{argb:'FFB9AB92'}};
+const LINE={style:'thin',color:{argb:'FFCDBFA4'}};
 const BORDER={top:LINE,left:LINE,bottom:LINE,right:LINE};
 const NUM='#,##0', PCT='0.0%';
-const C={brand:'FF776855',th:'FFE9DFC8',v:'FFFAF7F1',k:'FFF5F1E9',hl:'FFEFE6D4',nh:'FFD00000',cdt:'FF2F7D1E',ink:'FF2B2520',white:'FFFFFFFF'};
+const C={brand:'FFA68B5B',sec:'FF8A7149',th:'FFEFE5D1',v:'FFFBF8F2',k:'FFF7F2E8',hl:'FFF3EBDC',nh:'FFD00000',cdt:'FF2F7D1E',ink:'FF2B2520',white:'FFFFFFFF'};
 function addSheet(wb, q, logoId){
   const m=q.m;
   const ws=wb.addWorksheet(m.key,{views:[{showGridLines:false}],
@@ -482,28 +500,32 @@ function addSheet(wb, q, logoId){
   ws.getRow(1).height=34; ws.getRow(2).height=22; ws.getRow(3).height=10;
   span('A','E',4,'PHƯƠNG THỨC THANH TOÁN: '+mLabel(m),{font:{bold:true,size:12,color:{argb:C.white}},fill:C.brand,h:'center'});
   let R=6;
-  const sec=t=>{ span('A','E',R,t,{font:{bold:true,size:12,color:{argb:C.brand}},b:false}); R++; };
+  const sec=t=>{ span('A','E',R,t,{font:{bold:true,size:12,color:{argb:C.sec}},b:false}); R++; };
   sec('I. THÔNG TIN CĂN HỘ');
   infoRows(q).forEach(([k,v],j,a)=>{ const last=j===a.length-1;
     span('A','B',R,k,{font:{bold:true},fill:C.k}); span('C','E',R,k.startsWith('Giá bán')?q.D10:v,{font:{bold:true},fill:last?C.hl:undefined,h:'right',fmt:NUM}); R++; });
   R++; sec('II. ƯU ĐÃI VÀ GIÁ BÁN');
   span('A','B',R,'Chính sách',{font:{bold:true},fill:C.th,h:'center'}); span('C','D',R,'Tỷ lệ',{font:{bold:true},fill:C.th,h:'center'}); cell('E',R,'Số tiền',{font:{bold:true},fill:C.th,h:'center'}); R++;
   for(const [t,p,a] of promoRows(q)){ span('A','B',R,t); span('C','D',R,p,{fill:C.v,h:'center'});
-    cell('E',R,a==='-'?'-':amt(Number(String(a).replace(/\./g,''))),{fill:C.v,h:'right',fmt:NUM}); R++; }
+    cell('E',R,a==='-'?'-':Number(String(a).replace(/\./g,'')),{fill:C.v,h:'right',fmt:NUM}); R++; }
   for(const [t,v,st] of [['Tổng ưu đãi trừ vào giá',q.uuDai,{fill:C.hl,font:{bold:true}}],['Giá sau ưu đãi (chưa VAT)',q.P,{font:{bold:true}}],
       ['Thuế VAT tạm tính (10%)',q.vat,{}],['Kinh phí bảo trì (2%)',q.kpbt,{}],
       ['TỔNG GIÁ GỒM VAT + KPBT',q.TT,{fill:C.brand,font:{bold:true,color:{argb:C.white}}}]]){
     span('A','D',R,t,st); cell('E',R,amt(v),{...st,h:'right',fmt:NUM}); R++; }
   R++; sec('III. TIẾN ĐỘ THANH TOÁN');
   ['Đợt','Thời gian dự kiến','Ngày','Tỷ lệ','Số tiền'].forEach((t,i)=>cell(col[i],R,t,{font:{bold:true},fill:C.th,h:'center'})); R++;
-  const grp=t=>{ span('A','E',R,t,{font:{bold:true,color:{argb:C.brand}},fill:C.k}); R++; };
+  const grp=t=>{ span('A','E',R,t,{font:{bold:true,color:{argb:C.sec}},fill:C.k}); R++; };
   const clr=w=>w==='nh'?C.nh:w==='cdt'?C.cdt:C.ink;
   const line=(no,time,date,p,a,w)=>{ const f={color:{argb:clr(w)}};
     cell('A',R,no,{h:'center'}); cell('B',R,time,{font:f}); cell('C',R,date,{h:'center'});
     cell('D',R,p,{fill:C.v,h:'center',fmt:PCT,font:f}); cell('E',R,amt(a),{fill:C.v,h:'right',fmt:NUM,font:f}); R++; };
   const sum=(t,p,a,st)=>{ span('A','C',R,t,st); cell('D',R,p,{...st,h:'center',fmt:PCT}); cell('E',R,amt(a),{...st,h:'right',fmt:NUM}); R++; };
   grp('GIAI ĐOẠN VBTT – tính trên giá chưa VAT');
-  for(const v of q.vb){ line('Đợt '+v.no,v.time,v.date,v.p,v.amt,'kh'); if(v.ksnv) line('','Trừ ưu đãi khảo sát nguyện vọng','','',-v.ksnv,'kh'); }
+  if(q.datCho) line('Đặt chỗ','Nộp tiền đặt chỗ (được tính vào Đợt 1)','','',q.datCho,'kh');
+  for(const v of q.vb){ line('Đợt '+v.no,v.time,v.date,v.p,v.amt,'kh');
+    if(v.datCho) line('','Trừ tiền đặt chỗ đã nộp','','',-v.datCho,'kh');
+    if(v.ksnv) line('','Trừ ưu đãi khảo sát nguyện vọng','','',-v.ksnv,'kh');
+    if(v.datCho||v.ksnv){ line('',`Còn phải thanh toán Đợt ${v.no}`,'','',v.amt-(v.datCho||0)-(v.ksnv||0),'kh'); ws.getCell('B'+(R-1)).font=F({bold:true}); ws.getCell('E'+(R-1)).font=F({bold:true}); } }
   sum('Tổng giai đoạn VBTT'+(q.ksnv?' (đã trừ KSNV)':''),q.vbP,q.vbPay,{fill:C.hl,font:{bold:true}});
   grp('GIAI ĐOẠN HĐMB – tính trên giá gồm VAT');
   for(const row of q.rows){

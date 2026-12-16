@@ -5,7 +5,7 @@ Web tính PTG dự kiến theo file **FINAL-HPOEL_PTG.xlsx** của CĐT (phát h
 ## Cách dùng
 1. Chọn loại sản phẩm (diện tích tim tường tự điền: 1PN 36 m², 1PN+ 61 m², 2PN 70 m², 2PN-SV 70 m², 2PN+ / 3PN 105 m², sửa được), nhập mã căn, đơn giá (triệu/m², chưa VAT); DT thông thủy và DT sân vườn nếu có.
 2. Chọn phương thức thanh toán (1 trong 7, hoặc "Cả 7 phương thức").
-3. Chọn ưu đãi ngày mở bán (1–3% hoặc tự nhập), KSNV, khách hàng thân thiết, mua sỉ.
+3. Chọn ưu đãi ngày mở bán (1–3% hoặc tự nhập), KSNV, khách hàng thân thiết, mua sỉ, tặng 12 tháng phí quản lý (20.000đ × DT thông thủy × 12, trừ vào giá bán – cần nhập DT thông thủy). Tiền đặt chỗ mặc định 50.000.000 đ: hiện thành dòng riêng và được trừ ở Đợt 1 ký VBTT.
 4. Bấm **Lưu ảnh** hoặc **Tải Excel**.
 
 ## 7 phương thức (theo file CĐT)
@@ -19,9 +19,9 @@ Web tính PTG dự kiến theo file **FINAL-HPOEL_PTG.xlsx** của CĐT (phát h
 | Có vay – Đối ứng | HTLS 24 tháng |
 | Có vay – Linh hoạt | HTLS 24 tháng |
 
-Công thức: Tổng ưu đãi = Giá bán × (mở bán + KHTT + mua sỉ + CK TĐTT). VAT = 10% giá sau ưu đãi, KPBT = 2%. Giai đoạn VBTT tính trên giá sau ưu đãi (chưa VAT); giai đoạn HĐMB tính trên giá gồm VAT, đợt ký HĐMB thu thêm VAT của giai đoạn VBTT; KPBT thu khi bàn giao. Ưu đãi KSNV trừ thẳng vào Đợt 1 giai đoạn VBTT (không làm đổi VAT).
+Công thức: Tổng ưu đãi = Giá bán × (mở bán + KHTT + mua sỉ + CK TĐTT) + phí quản lý 12 tháng. VAT = 10% giá sau ưu đãi, KPBT = 2%. Giai đoạn VBTT tính trên giá sau ưu đãi (chưa VAT); giai đoạn HĐMB tính trên giá gồm VAT, đợt ký HĐMB thu thêm VAT của giai đoạn VBTT; KPBT thu khi bàn giao. Ưu đãi KSNV trừ thẳng vào Đợt 1 giai đoạn VBTT (không làm đổi VAT).
 
 ## Sửa chính sách
 Diện tích mặc định theo loại: bảng `TYPES`. Khi CĐT ra chính sách chính thức: sửa bảng `METHODS` ở đầu phần script trong `index.html` (tỷ lệ từng đợt, CK), và `DEF_VBTT`, `DEF_HDMB`, `DEF_BG` (ngày mặc định).
 
-Phiếu (ảnh và Excel) luôn vừa 1 trang A4, tông màu theo bộ nhận diện dự án (kem #f5f1e9, vàng champagne #cfb98a, nâu #776855).
+Phiếu (ảnh và Excel) luôn vừa 1 trang A4, tông màu theo bộ nhận diện dự án (nền kem #f5f1e9, vàng champagne #cfb98a / đậm #a68b5b, chữ nâu #776855).
