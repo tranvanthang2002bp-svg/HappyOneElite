@@ -159,6 +159,9 @@ button:not(:disabled):active{background:var(--brand2)}
    - gcn: đợt 26 (thông báo nộp hồ sơ làm GCN)
    Muốn sửa chính sách: sửa trực tiếp bảng dưới đây.
    ===================================================================== */
+// Phiên bản web: mỗi lần sửa web, đổi chuỗi này VÀ nội dung file version.txt cho giống nhau
+// → điện thoại đang mở bản cũ tự tải lại bản mới (trong vòng 30 giây hoặc khi mở lại trang).
+const VERSION = '20261216c';
 const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
@@ -549,6 +552,21 @@ $('bXls').addEventListener('click', ()=>{
   });
 });
 update();
+
+/* ================= TỰ CẬP NHẬT BẢN MỚI ================= */
+async function checkVersion(){
+  try{
+    const v=(await (await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();
+    if(v && v!==VERSION && /^\w{4,40}$/.test(v)){
+      const k='hpoe_reload_'+v;            // tránh tải lại liên tục nếu máy vẫn trả bản cũ
+      if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
+      const u=new URL(location.href); u.searchParams.set('v',v); location.replace(u.toString());
+    }
+  }catch(e){}
+}
+checkVersion(); setInterval(checkVersion,30000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkVersion(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) checkVersion(); });
 }
 </script>
 </body>

@@ -25,3 +25,6 @@ Công thức: Tổng ưu đãi = Giá bán × (mở bán + KHTT + mua sỉ + CK 
 Diện tích mặc định theo loại: bảng `TYPES`. Khi CĐT ra chính sách chính thức: sửa bảng `METHODS` ở đầu phần script trong `index.html` (tỷ lệ từng đợt, CK), và `DEF_VBTT`, `DEF_HDMB`, `DEF_BG` (ngày mặc định).
 
 Phiếu (ảnh và Excel) luôn vừa 1 trang A4, tông màu theo bộ nhận diện dự án (nền kem #f5f1e9, vàng champagne #cfb98a / đậm #a68b5b, chữ nâu #776855).
+
+## Cập nhật web (để điện thoại tự lấy bản mới)
+Mỗi lần sửa web, đổi chuỗi `VERSION` trong `index.html` và nội dung file `version.txt` thành cùng một giá trị mới (ví dụ `20261217a`). Trang đang mở trên điện thoại sẽ tự tải lại bản mới trong vòng 30 giây hoặc khi mở lại trang.
