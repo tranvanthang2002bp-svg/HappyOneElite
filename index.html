@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu báo giá dự kiến Happy One Elite</title>
+<meta name="theme-color" content="#074f6a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#074f6a;--brand2:#053a4e;--gold:#c8b183;--soft:#e6f2f8;--ink:#14262e;--muted:#5b6b72;--line:#dbe6eb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#eef5f8,#f8fbfc);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:22px 20px 20px;border-bottom:4px solid var(--gold)}
+header .brand{font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--gold)}
+header h1{margin:6px 0 0;font-size:28px;line-height:1.15}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:22px;line-height:1.2}
+.card h3{margin:18px 0 4px;font-size:17px;color:var(--brand)}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+select,input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #c5d5dc;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+select:focus,input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.msg{margin-top:8px;font-size:14px;font-weight:600}
+.msg.err{color:#b00020}.msg.ok{color:#1b7a3a}.msg.warn{color:#9a6400}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+@media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--brand);border:0;border-radius:12px;min-height:50px;cursor:pointer;width:100%}
+button:disabled{background:#a6bac3;cursor:default}
+button:not(:disabled):active{background:var(--brand2)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows div span:last-child{font-weight:700;text-align:right}
+.rows div.tot span{color:var(--brand);font-size:18px;font-weight:800}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.price{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--brand)}
+.pv{margin-bottom:22px}
+.pv h3{margin:0 0 8px}
+.pvbox{overflow:hidden;border:1px solid #ddd;background:#fff}
+.pvbox>div{transform-origin:0 0}
+.pvbox.img{height:auto!important}
+.pvbox img{width:100%;display:block;-webkit-touch-callout:default}
+#stage{position:fixed;left:-20000px;top:0}
+
+/* ===== Phiếu (giống file PTG dự kiến của CĐT) ===== */
+.ptg{width:900px;background:#fff;color:#000;font-family:Play,Arial,sans-serif;font-size:14px;padding:22px 26px 26px}
+.ptg .hd{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.ptg .hd img{width:150px;height:auto}
+.ptg .hd .tt{flex:1;text-align:center;padding-right:150px}
+.ptg .hd h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.02em}
+.ptg .hd .sub{font-size:17px;font-weight:700;margin-top:2px}
+.ptg .hd .dt{font-size:14px;font-style:italic;margin-top:2px}
+.ptg .pm{background:#074f6a;color:#fff;text-align:center;font-weight:700;font-size:17px;padding:7px;margin:6px 0 4px;letter-spacing:.03em}
+.ptg .sec{color:#e00000;font-weight:700;font-size:15px;margin:14px 0 6px}
+.ptg table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ptg td,.ptg th{border:1px solid #000;padding:4px 7px;vertical-align:middle;line-height:1.25}
+.ptg th{background:#c1e4f5;font-weight:700;text-align:center}
+.ptg .v{background:#fae2d5}
+.ptg .r{text-align:right}.ptg .c{text-align:center}.ptg .b{font-weight:700}
+.ptg .big td{font-size:15.5px;font-weight:700;color:#074f6a}
+.ptg .red{color:#e00000;font-weight:700}
+.ptg .gen td{border:0;padding:3px 4px}
+.ptg .gen .k{text-align:right;font-weight:700;width:16%}
+.ptg .gen .val{color:#e00000;font-weight:700}
+.ptg .note{font-style:italic;font-size:13px;margin-top:4px}
+.ptg .nh{color:#e00000}.ptg .cdt{color:#3a7d22}.ptg .muted{color:#9a9a9a}
+.ptg .lg{margin-top:8px;font-size:13px;display:flex;gap:18px}
+.ptg .sm{font-size:12px;font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">HAPPY ONE ELITE • VĂN THẮNG REAL ESTATE</div>
+  <h1>Phiếu báo giá dự kiến</h1>
+</header>
+<main>
+  <section class="card">
+    <h2>Thông tin báo giá</h2>
+    <div class="grid2">
+      <div><label for="code">Mã sản phẩm</label>
+        <input id="code" placeholder="Ví dụ: EA.01.01" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+      <div><label for="type">Loại sản phẩm</label>
+        <input id="type" list="types" placeholder="Ví dụ: 1PN+" autocomplete="off" autocapitalize="characters">
+        <datalist id="types"><option>OT</option><option>1PN</option><option>1PN+</option><option>2PN</option><option>2PN+</option><option>2PN-SV</option><option>3PN</option><option>Space Villa</option><option>Shop</option><option>TMDV-VP</option></datalist></div>
+      <div><label for="area">Diện tích tim tường (m²)</label>
+        <input id="area" inputmode="decimal" placeholder="Ví dụ: 54,20"></div>
+      <div><label for="unit">Đơn giá (đ/m², chưa VAT)</label>
+        <input id="unit" inputmode="numeric" placeholder="Ví dụ: 62.265.000"></div>
+    </div>
+    <div id="price" class="price">Nhập diện tích và đơn giá để ra giá bán</div>
+    <div id="msg" class="msg"></div>
+
+    <label for="method">Phương thức thanh toán</label>
+    <select id="method"></select>
+
+    <div class="grid2">
+      <div><label for="ksnv">Ưu đãi khảo sát nguyện vọng</label>
+        <select id="ksnv"><option value="50000000">50.000.000</option><option value="37500000" selected>37.500.000</option><option value="25000000">25.000.000</option><option value="12500000">12.500.000</option><option value="0">Không áp dụng</option></select></div>
+      <div><label for="khtt">Ưu đãi khách hàng thân thiết</label>
+        <select id="khtt"><option value="0">Không áp dụng</option><option value="0.005">0,5% (sở hữu 1 SP)</option><option value="0.0075">0,75% (2–3 SP)</option><option value="0.01">1,0% (4–5 SP)</option><option value="0.015">1,5% (6+ SP)</option></select></div>
+      <div><label for="si">Ưu đãi mua sỉ</label>
+        <select id="si"><option value="0">Không áp dụng</option><option value="0.005">0,5% (2 SP)</option><option value="0.01">1,0% (3–4 SP)</option><option value="0.015">1,5% (5–6 SP)</option><option value="0.02">2,0% (7+ SP)</option></select></div>
+    </div>
+
+    <details>
+      <summary>Tùy chọn thêm (không bắt buộc)</summary>
+      <div class="grid2">
+        <div><label for="kh">Tên khách hàng</label><input id="kh"></div>
+        <div><label for="cvtv">Tên CVTV</label><input id="cvtv"></div>
+        <div><label for="daily">Tên đại lý</label><input id="daily"></div>
+        <div><label for="dttt">Diện tích thông thủy (m²)</label><input id="dttt" inputmode="decimal" placeholder="Chỉ để ghi trên phiếu"></div>
+        <div><label for="tang">Tầng</label><input id="tang"></div>
+        <div><label for="vitri">Vị trí</label><input id="vitri"></div>
+        <div><label for="huong">Hướng</label><input id="huong"></div>
+        <div><label for="view">View</label><input id="view"></div>
+        <div><label for="dtsv">Diện tích sân vườn (m²)</label><input id="dtsv" inputmode="decimal" placeholder="0"></div>
+        <div><label for="dVbtt">Ngày ký VBTT</label><input id="dVbtt" type="date"></div>
+        <div><label for="dHdmb">Ngày ký HĐMB (dự kiến)</label><input id="dHdmb" type="date"></div>
+        <div><label for="bgiao">Bàn giao nhà (dự kiến)</label><input id="bgiao"></div>
+      </div>
+      <div class="hint">Tên CVTV và đại lý được nhớ lại cho lần sau. Ngày ký VBTT, HĐMB và quý bàn giao lấy mặc định theo phiếu của CĐT.</div>
+    </details>
+
+    <div class="btns">
+      <button id="bPng" disabled>Lưu ảnh</button>
+      <button id="bXls" disabled>Tải Excel</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="uTitle">Tổng giá</h2>
+    <div id="uInfo" class="rows"><div><span>Trạng thái</span><span>Nhập diện tích và đơn giá</span></div></div>
+  </section>
+
+  <section class="card" id="previewCard" hidden>
+    <h2>Phiếu báo giá xem trước</h2>
+    <div id="preview"></div>
+    <div class="hint">Trên điện thoại: bấm "Lưu ảnh" rồi chọn "Lưu hình ảnh", hoặc nhấn giữ từng ảnh.</div>
+  </section>
+  <div class="hint" style="text-align:center">Giá và tiến độ theo phiếu báo giá dự kiến của CĐT (phát hành 11/11/2026), chưa phải chính sách chính thức.</div>
+</main>
+<div id="stage"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+{
+/* =====================================================================
+   CHÍNH SÁCH (lấy từ file FINAL-HPOEL_PTG.xlsx của CĐT)
+   - vbtt: tỷ lệ 2 đợt giai đoạn VBTT, tính trên giá sau ưu đãi (chưa VAT)
+   - h: tỷ lệ các đợt HĐMB (đợt 1 = ký HĐMB … đợt 24), tính trên giá gồm VAT
+        số = khách hàng trả; [tỷ lệ,'nh'] = ngân hàng giải ngân; [tỷ lệ,'cdt'] = CĐT tạm ứng
+   - bg: phần thanh toán khi bàn giao (đợt 25), chưa gồm 2% KPBT
+   - gcn: đợt 26 (thông báo nộp hồ sơ làm GCN)
+   Muốn sửa chính sách: sửa trực tiếp bảng dưới đây.
+   ===================================================================== */
+const PHAT_HANH = '11/11/2026';
+const DEF_VBTT = '2026-12-31', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
+const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
+const VAT = 0.10, KPBT = 0.02;
+const r = (a,b,v) => { const o={}; for(let i=a;i<=b;i++) o[i]=v; return o; };
+const METHODS = [
+  {key:'CHUAN',   g:'KHÔNG VAY', n:'CHUẨN',     ck:0.02, vbtt:[.05,.05],
+   h:{1:.05, 2:.05, ...r(3,12,.025), 14:.10, 16:.03, 18:.03, 20:.03, 22:.03, 24:.03}, bg:[.25], gcn:.05},
+  {key:'LINHHOAT',g:'KHÔNG VAY', n:'LINH HOẠT', ck:0,    vbtt:[.05,.05],
+   h:{1:.05, ...r(2,13,.015), 14:.02, ...r(15,24,.015)}, bg:[.45], gcn:.05},
+  {key:'NHANH40', g:'KHÔNG VAY', n:'NHANH 40%', ck:0.06, vbtt:[.05,.40],
+   h:{14:.10, 16:.05, 18:.05, 20:.05}, bg:[.25], gcn:.05},
+  {key:'NHANH65', g:'KHÔNG VAY', n:'NHANH 65%', ck:0.10, vbtt:[.05,.65],
+   h:{}, bg:[.25], gcn:.05},
+  {key:'NHANH90', g:'KHÔNG VAY', n:'NHANH 90%', ck:0.17, vbtt:[.05,.90],
+   h:{}, bg:[], gcn:.05},
+  {key:'VAYDOIUNG',g:'CÓ VAY',   n:'ĐỐI ỨNG',   ck:'HTLS 24 tháng', vbtt:[.05,.05], loan:true,
+   h:{1:.05, 2:[.35,'nh'], 14:.10, 18:[.10,'nh']}, bg:[[.20,'nh'],.05], gcn:[.05,'nh']},
+  {key:'VAYLINHHOAT',g:'CÓ VAY', n:'LINH HOẠT', ck:'HTLS 24 tháng', vbtt:[.05,.05], loan:true,
+   h:{1:[.10,'cdt'], 2:[.45,'nh'], 3:[.025,'hu'], 4:[.025,'hu'], 14:.05, 15:[.025,'hu'], 16:[.025,'hu']}, bg:[.25], gcn:.05},
+];
+const WHO = {kh:'', nh:'Ngân hàng giải ngân', cdt:'CĐT tạm ứng', hu:'Khách hàng hoàn ứng CĐT'};
+const ALL='ALL';
+
+/* ================= TIỆN ÍCH ================= */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Math.round(n).toLocaleString('de-DE');
+const pct = x => (x*100).toLocaleString('de-DE',{maximumFractionDigits:2})+'%';
+const num = s => { s=String(s||'').trim().replace(/\s/g,''); if(!s) return null;
+  // "50,59" hoặc "50.59" → 50.59 ; "1.234,5" → 1234.5
+  if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+  const v=Number(s); return isFinite(v)&&v>0 ? v : null; };
+const toInt = s => { const d=String(s||'').replace(/\D/g,''); return d ? Number(d) : null; };
+const fmtInt = el => { const v=toInt(el.value); el.value = v ? v.toLocaleString('de-DE') : ''; };
+const m2 = x => x==null ? '' : x.toLocaleString('de-DE',{maximumFractionDigits:2});
+const parseDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (dt,n) => new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);
+const mmyyyy = dt => `${pad(dt.getMonth()+1)}/${dt.getFullYear()}`;
+const ddmmyyyy = dt => `${pad(dt.getDate())}/${pad(dt.getMonth()+1)}/${dt.getFullYear()}`;
+const part = x => Array.isArray(x) ? {p:x[0], who:x[1]} : {p:x, who:'kh'};
+const mLabel = m => `${m.g} ${m.n}`;
+
+/* ================= TÍNH PHIẾU ================= */
+function readInput(){
+  const area=num($('area').value), unit=toInt($('unit').value);
+  return {
+    code:$('code').value.trim().toUpperCase(), type:$('type').value.trim(),
+    area, unit, price: area&&unit ? Math.round(area*unit) : null,
+    dttt:num($('dttt').value), dtsv:num($('dtsv').value)||0,
+    kh:$('kh').value.trim(), cvtv:$('cvtv').value.trim(), daily:$('daily').value.trim(),
+    tang:$('tang').value.trim(), vitri:$('vitri').value.trim(), huong:$('huong').value.trim(), view:$('view').value.trim(),
+    ksnv:+$('ksnv').value, khtt:+$('khtt').value, si:+$('si').value,
+    dVbtt:parseDate($('dVbtt').value||DEF_VBTT), dHdmb:parseDate($('dHdmb').value||DEF_HDMB),
+    bgiao:$('bgiao').value.trim()||DEF_BG,
+  };
+}
+function quote(inp, m){
+  const D10=inp.price;
+  const ckT = typeof m.ck==='number' ? m.ck : 0;
+  const uuDai = D10*(inp.khtt+inp.si+ckT);           // E20
+  const P = D10-uuDai;                                 // E21 giá sau ưu đãi
+  const vat = P*VAT, kpbt = P*KPBT;                    // E22, E23
+  const T = P+vat;                                     // E24 chưa KPBT
+  const TT = T+kpbt;                                   // E25 gồm KPBT
+  // giai đoạn VBTT
+  const vb = m.vbtt.map((p,i)=>({no:i+1, time:i? 'Sau 30 ngày từ Đợt 1':'Ký VBTT',
+    date: mmyyyy(addDays(inp.dVbtt, 30*i)), p, amt:P*p}));
+  const vbP = m.vbtt.reduce((a,b)=>a+b,0), vbAmt=P*vbP;
+  // ưu đãi KSNV trừ thẳng vào đợt 1 giai đoạn VBTT (VAT vẫn tính trên giá, không đổi)
+  const ksnv = Math.min(inp.ksnv, vb[0].amt); vb[0].ksnv = ksnv;
+  const vbPay = vbAmt-ksnv;
+  // giai đoạn HĐMB
+  const rows=[]; let no=0, prevOrig=1;
+  // đợt 1: VAT của giai đoạn VBTT + ký HĐMB
+  const h1 = m.h[1]!=null ? part(m.h[1]) : null;
+  no=1;
+  rows.push({no, time:'Ký HĐMB', date:mmyyyy(inp.dHdmb), first:true,
+    subs:[{label:'VAT giai đoạn VBTT', p:null, amt:vbAmt*VAT, who:'kh'},
+          ...(h1?[{label:'Ký HĐMB', p:h1.p, amt:T*h1.p, who:h1.who}]:[])],
+    p:h1?h1.p:0});
+  for(let k=2;k<=24;k++){
+    if(m.h[k]==null) continue;
+    const x=part(m.h[k]); no++;
+    const gap=30*(k-prevOrig);
+    let t = k===CAT_NOC&&gap>60 ? 'Cất nóc' : `Sau ${gap} ngày từ Đợt ${no-1}`+(k===CAT_NOC?' – Cất nóc':'');
+    rows.push({no, time:t, date:mmyyyy(addDays(inp.dHdmb,30*(k-1))), p:x.p, amt:T*x.p, who:x.who});
+    prevOrig=k;
+  }
+  // bàn giao
+  no++; const bgNo=no;
+  const bgSubs = m.bg.map(x=>{ const y=part(x); return {label: y.who==='kh'?'Khách hàng thanh toán':WHO[y.who], p:y.p, amt:T*y.p, who:y.who}; });
+  bgSubs.push({label:'Kinh phí bảo trì (2%)', p:KPBT, amt:kpbt, who:'kh', kp:true});
+  rows.push({no, time:'Thông báo bàn giao nhà', date:inp.bgiao, subs:bgSubs, bg:true,
+    p:m.bg.reduce((a,x)=>a+part(x).p,0)});
+  // GCN
+  const g=part(m.gcn); no++;
+  rows.push({no, time:`Sau 30 ngày từ Đợt ${bgNo} – Thông báo nộp hồ sơ làm GCN`, date:'', p:g.p, amt:T*g.p, who:g.who});
+  // tổng (không tính phần CĐT tạm ứng – khách hoàn ứng lại ở các đợt sau)
+  let hP=0, hAmt=0;
+  for(const row of rows){
+    const items=row.subs||[row];
+    for(const s of items){ if(s.who==='cdt') continue; hAmt+=s.amt; if(s.p!=null&&!s.kp) hP+=s.p; }
+  }
+  return {m, inp, D10, ckT, uuDai, P, vat, kpbt, T, TT, vb, vbP, vbAmt, rows, ksnv, vbPay, totP:Math.round((vbP+hP)*1e6)/1e6, totAmt:vbPay+hAmt};
+}
+
+/* ================= VẼ PHIẾU (HTML) ================= */
+function sheetHTML(q){
+  const i=q.inp, m=q.m;
+  const gen=(k,v)=>`<td class="k">${k}</td><td class="val">${esc(v)}</td>`;
+  const who=w=>w==='nh'?'nh':w==='cdt'?'cdt':'';  // 'hu' (hoàn ứng) là khách hàng trả → màu đen
+  const ckCell = typeof m.ck==='number' ? pct(m.ck) : esc(m.ck);
+  const ckAmt  = typeof m.ck==='number' ? money(q.D10*m.ck) : '';
+  let h=`<div class="ptg">
+  <div class="hd"><img src="logo.png" alt=""><div class="tt"><h1>PHIẾU BÁO GIÁ DỰ KIẾN</h1>
+    <div class="sub">Dự án Happy One Elite</div><div class="dt">Ngày phát hành: ${PHAT_HANH} · Ngày lập phiếu: ${ddmmyyyy(new Date())}</div></div></div>
+  <div class="pm">PHƯƠNG THỨC THANH TOÁN: ${esc(mLabel(m))}</div>
+  <div class="sec">I. THÔNG TIN CHUNG</div>
+  <table class="gen"><colgroup><col style="width:14%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:10%"><col style="width:20%"></colgroup>
+   <tr>${gen('TÊN KH:',i.kh)}${gen('LOẠI SP:',i.type)}${gen('DT TIM TƯỜNG:',m2(i.area)+' m²')}</tr>
+   <tr>${gen('TÊN CVTV:',i.cvtv)}${gen('TẦNG:',i.tang)}${gen('DTTT:',i.dttt?m2(i.dttt)+' m²':'')}</tr>
+   <tr>${gen('TÊN ĐẠI LÝ:',i.daily)}${gen('VỊ TRÍ:',i.vitri)}${gen('DTSV:',m2(i.dtsv)+' m²')}</tr>
+   <tr>${gen('MÃ SP:',i.code)}${gen('HƯỚNG:',i.huong)}${gen('ĐƠN GIÁ:',money(i.unit)+' đ/m²')}</tr>
+   <tr>${gen('GIÁ BÁN:',money(q.D10))}${gen('VIEW:',i.view)}<td></td><td></td></tr>
+  </table>
+  <div class="note">Giá bán chưa bao gồm thuế VAT, chưa phí bảo trì, chưa trừ ưu đãi.</div>
+
+  <div class="sec">II. THÔNG TIN ƯU ĐÃI</div>
+  <table><colgroup><col style="width:7%"><col style="width:53%"><col style="width:16%"><col style="width:24%"></colgroup>
+   <tr><th>STT</th><th>CHÍNH SÁCH ÁP DỤNG</th><th>TỶ LỆ</th><th>SỐ TIỀN</th></tr>
+   <tr><td class="c">1</td><td>ƯU ĐÃI KHẢO SÁT NGUYỆN VỌNG – TRỪ VÀO ĐỢT 1 (VBTT)</td><td class="v c"></td><td class="v r">${i.ksnv?money(i.ksnv):'-'}</td></tr>
+   <tr><td class="c">2</td><td>ƯU ĐÃI KHÁCH HÀNG THÂN THIẾT – TRỪ VÀO GIÁ BÁN</td><td class="v c">${pct(i.khtt)}</td><td class="v r">${i.khtt?money(q.D10*i.khtt):'-'}</td></tr>
+   <tr><td class="c">3</td><td>ƯU ĐÃI MUA SỈ – TRỪ VÀO GIÁ BÁN</td><td class="v c">${pct(i.si)}</td><td class="v r">${i.si?money(q.D10*i.si):'-'}</td></tr>
+   <tr><td class="c">4</td><td>ƯU ĐÃI THEO TIẾN ĐỘ THANH TOÁN – TRỪ VÀO GIÁ BÁN</td><td class="v c">${ckCell}</td><td class="v r">${ckAmt&&q.ckT?ckAmt:'-'}</td></tr>
+  </table>
+  <table style="margin-top:8px"><colgroup><col style="width:60%"><col style="width:40%"></colgroup>
+   <tr class="big"><td class="c">TỔNG ƯU ĐÃI</td><td class="v r">${money(q.uuDai)}</td></tr>
+   <tr class="big"><td class="c">TỔNG GIÁ SAU TRỪ ƯU ĐÃI</td><td class="v r">${money(q.P)}</td></tr>
+   <tr class="big"><td class="c">THUẾ VAT TẠM TÍNH</td><td class="v r">${money(q.vat)}</td></tr>
+   <tr class="big"><td class="c">PHÍ BẢO TRÌ</td><td class="v r">${money(q.kpbt)}</td></tr>
+   <tr class="big"><td class="c">TỔNG GIÁ CHƯA PHÍ BẢO TRÌ</td><td class="v r">${money(q.T)}</td></tr>
+   <tr class="big"><td class="c">TỔNG GIÁ GỒM PHÍ BẢO TRÌ</td><td class="v r">${money(q.TT)}</td></tr>
+  </table>
+  <div class="note">Tổng giá đã bao gồm thuế VAT, phí bảo trì.</div>
+
+  <div class="sec">III. TIẾN ĐỘ THANH TOÁN GIAI ĐOẠN VBTT</div>
+  <table><colgroup><col style="width:9%"><col style="width:41%"><col style="width:14%"><col style="width:12%"><col style="width:24%"></colgroup>
+   <tr><th>ĐỢT</th><th>THỜI GIAN DỰ KIẾN</th><th>NGÀY</th><th>TỶ LỆ</th><th>SỐ TIỀN</th></tr>`;
+  for(const v of q.vb){
+    if(v.ksnv) h+=`<tr><td class="c" rowspan="3">Đợt ${v.no}</td><td><b>${v.time}</b></td><td class="c" rowspan="3">${v.date}</td><td class="v c">${pct(v.p)}</td><td class="v r">${money(v.amt)}</td></tr>
+      <tr><td><span class="sm">Trừ ưu đãi khảo sát nguyện vọng</span></td><td class="v c"></td><td class="v r">-${money(v.ksnv)}</td></tr>
+      <tr class="b"><td>Thực thanh toán Đợt ${v.no}</td><td class="v c"></td><td class="v r">${money(v.amt-v.ksnv)}</td></tr>`;
+    else h+=`<tr><td class="c">Đợt ${v.no}</td><td>${v.time}</td><td class="c">${v.date}</td><td class="v c">${pct(v.p)}</td><td class="v r">${money(v.amt)}</td></tr>`;
+  }
+  h+=`<tr class="big"><td colspan="3" class="c">TỔNG THANH TOÁN${q.ksnv?' (ĐÃ TRỪ KSNV)':''}</td><td class="v c">${pct(q.vbP)}</td><td class="v r">${money(q.vbPay)}</td></tr></table>
+
+  <div class="sec">IV. TIẾN ĐỘ THANH TOÁN GIAI ĐOẠN HĐMB</div>
+  <table><colgroup><col style="width:9%"><col style="width:41%"><col style="width:14%"><col style="width:12%"><col style="width:24%"></colgroup>
+   <tr><th>ĐỢT</th><th>THỜI GIAN DỰ KIẾN</th><th>NGÀY</th><th>TỶ LỆ</th><th>SỐ TIỀN</th></tr>`;
+  for(const row of q.rows){
+    if(row.subs){
+      const n=row.subs.length+(row.first?1:0);
+      row.subs.forEach((s,j)=>{
+        const cls=who(s.who);
+        h+=`<tr>${j?'':`<td class="c" rowspan="${n}">Đợt ${row.no}</td>`}
+          <td class="${cls}">${j?'':`<b>${row.time}</b><br>`}<span class="sm">${s.label}${s.who!=='kh'&&!s.label.includes(WHO[s.who])?' – '+WHO[s.who]:''}</span></td>
+          ${j?'':`<td class="c" rowspan="${n}">${esc(row.date)}</td>`}
+          <td class="v c ${cls}">${s.p!=null?pct(s.p):''}</td><td class="v r ${cls}">${money(s.amt)}</td></tr>`;
+      });
+      if(row.first){
+        const t=row.subs.filter(s=>s.who!=='cdt').reduce((a,s)=>a+s.amt,0);
+        h+=`<tr class="b"><td>Tổng thanh toán Đợt ${row.no} (khách hàng)</td><td class="v c"></td><td class="v r">${money(t)}</td></tr>`;
+      }
+    } else {
+      const cls=who(row.who);
+      h+=`<tr><td class="c">Đợt ${row.no}</td><td class="${cls}">${row.time}${row.who!=='kh'?`<br><span class="sm">${WHO[row.who]}</span>`:''}</td><td class="c">${esc(row.date)}</td>
+        <td class="v c ${cls}">${pct(row.p)}</td><td class="v r ${cls}">${money(row.amt)}</td></tr>`;
+    }
+  }
+  h+=`<tr class="big"><td colspan="3" class="c">TỔNG THANH TOÁN (VBTT + HĐMB)${q.ksnv?'<br><span style="font-size:13px">đã trừ ưu đãi KSNV</span>':''}</td><td class="v c">${pct(q.totP)}</td><td class="v r">${money(q.totAmt)}</td></tr></table>`;
+  if(m.loan) h+=`<div class="lg"><span class="cdt">■ CĐT tạm ứng</span><span class="nh">■ Ngân hàng giải ngân</span><span>■ Khách hàng thanh toán</span></div>`;
+  const notes=[];
+  if(m.key==='VAYLINHHOAT') notes.push('CĐT tạm ứng 10% khi ký HĐMB, khách hàng hoàn ứng cho CĐT ở các đợt sau; phần tạm ứng không cộng vào tổng thanh toán.');
+  if(m.loan) notes.push('Hỗ trợ lãi suất và ân hạn gốc 100% trong 24 tháng; lãi suất tạm tính 12%/năm.');
+  if(q.ksnv) notes.push(`Ưu đãi khảo sát nguyện vọng ${money(q.ksnv)} đ đã trừ thẳng vào Đợt 1 giai đoạn VBTT; khách hàng thực thanh toán ${money(q.totAmt)} đ.`);
+  notes.push('Phiếu báo giá mang tính tham khảo, theo chính sách dự kiến của CĐT; giá và tiến độ chính thức theo thông báo của CĐT.');
+  h+=`<div class="note" style="margin-top:10px">${notes.map(x=>'• '+esc(x)).join('<br>')}</div></div>`;
+  return h;
+}
+
+/* ================= GIAO DIỆN ================= */
+const sel=$('method');
+sel.innerHTML = METHODS.map(m=>`<option value="${m.key}">${mLabel(m)}${typeof m.ck==='number'?` (CK ${pct(m.ck)})`:` (${m.ck})`}</option>`).join('')
+  + `<option value="${ALL}">Cả 7 phương thức</option>`;
+// nhớ CVTV / đại lý / lựa chọn
+for(const id of ['cvtv','daily']){ const v=localStorage.getItem('hpoe_'+id); if(v) $(id).value=v; $(id).addEventListener('change',()=>localStorage.setItem('hpoe_'+id,$(id).value)); }
+$('dVbtt').value=DEF_VBTT; $('dHdmb').value=DEF_HDMB; $('bgiao').placeholder=DEF_BG;
+$('unit').addEventListener('blur',()=>fmtInt($('unit')));
+
+let current=null, renderTok=0, timer=null;
+function setMsg(t,c){ $('msg').textContent=t||''; $('msg').className='msg '+(c||''); }
+function schedule(){ clearTimeout(timer); timer=setTimeout(update,350); }
+for(const el of document.querySelectorAll('main input, main select')) el.addEventListener(el.tagName==='SELECT'||el.type==='date'?'change':'input', schedule);
+
+function update(){
+  const inp=readInput();
+  const ok=inp.price!=null;
+  $('bPng').disabled=$('bXls').disabled=!ok;
+  if(!ok){
+    $('price').textContent = !inp.area&&!inp.unit ? 'Nhập diện tích và đơn giá để ra giá bán'
+      : !inp.area ? 'Còn thiếu diện tích tim tường' : 'Còn thiếu đơn giá';
+    $('uInfo').innerHTML='<div><span>Trạng thái</span><span>Nhập diện tích và đơn giá</span></div>';
+    $('previewCard').hidden=true; current=null; return;
+  }
+  $('price').textContent=`Giá bán = ${m2(inp.area)} m² tim tường × ${money(inp.unit)} = ${money(inp.price)} đ (chưa VAT, chưa KPBT)`;
+  setMsg(inp.unit<1e6?'Đơn giá có vẻ quá thấp – kiểm tra lại (đơn vị: đồng/m²).':'', 'warn');
+  const all=sel.value===ALL;
+  const qs=(all?METHODS:METHODS.filter(m=>m.key===sel.value)).map(m=>quote(inp,m));
+  current={inp, quotes:qs, all};
+  // thẻ tổng giá
+  $('uTitle').textContent = (inp.code||'Căn hộ')+(inp.type?' · '+inp.type:'');
+  let h=`<div><span>Diện tích tim tường</span><span>${m2(inp.area)} m²</span></div>
+         <div><span>Giá bán (chưa VAT, chưa KPBT)</span><span>${money(inp.price)}</span></div>`;
+  if(all){
+    for(const q of qs) h+=`<div><span>${mLabel(q.m)}</span><span>${money(q.TT)}</span></div>`;
+    h+=`<div class="hint" style="border:0">Tổng giá gồm VAT và phí bảo trì, đã trừ ưu đãi.</div>`;
+  } else {
+    const q=qs[0];
+    h+=`<div><span>Tổng ưu đãi</span><span>${money(q.uuDai)}</span></div>
+        <div><span>Giá sau ưu đãi (chưa VAT)</span><span>${money(q.P)}</span></div>
+        <div><span>Thuế VAT tạm tính</span><span>${money(q.vat)}</span></div>
+        <div><span>Phí bảo trì</span><span>${money(q.kpbt)}</span></div>
+        <div class="tot"><span>Tổng giá gồm VAT + KPBT</span><span>${money(q.TT)}</span></div>`
+     + (q.ksnv?`<div><span>Trừ ưu đãi KSNV (đợt 1)</span><span>-${money(q.ksnv)}</span></div>
+        <div class="tot"><span>Khách thực thanh toán</span><span>${money(q.totAmt)}</span></div>`:'');
+  }
+  $('uInfo').innerHTML=h;
+  renderPreview(current);
+}
+
+async function renderPreview(c){
+  const tok=++renderTok, box=$('preview');
+  $('previewCard').hidden=false;
+  box.innerHTML=c.quotes.map((q,k)=>`<div class="pv">${c.all?`<h3>${mLabel(q.m)}</h3>`:''}<div class="pvbox" id="pv${k}"><div>${sheetHTML(q)}</div></div></div>`).join('');
+  const fit=()=>{ for(let k=0;k<c.quotes.length;k++){ const b=$('pv'+k); if(!b||b.classList.contains('img')) continue;
+    const inner=b.firstElementChild, s=b.clientWidth/900; inner.style.transform=`scale(${s})`; b.style.height=inner.offsetHeight*s+'px'; } };
+  fit(); window.onresize=fit;
+  if(document.fonts) await document.fonts.ready; fit();
+  await new Promise(r=>setTimeout(r,300));
+  for(let k=0;k<c.quotes.length;k++){
+    if(tok!==renderTok) return;
+    const q=c.quotes[k];
+    try{ await makePng(q); }catch(e){ continue; }
+    if(tok!==renderTok) return;
+    const img=new Image(); img.alt='Phiếu báo giá '+mLabel(q.m); img.src=q.png;
+    try{ await img.decode(); }catch(e){}
+    if(tok!==renderTok) return;
+    const b=$('pv'+k); b.classList.add('img'); b.replaceChildren(img);
+    await new Promise(r=>setTimeout(r,60));
+  }
+}
+let pngLock=Promise.resolve();
+function makePng(q){
+  if(q.png) return Promise.resolve(q);
+  if(q.job) return q.job;
+  const run=async()=>{
+    if(q.png) return q;
+    if(document.fonts) await document.fonts.ready;
+    const stage=$('stage'); stage.innerHTML=sheetHTML(q);
+    try{
+      const el=stage.firstElementChild;
+      await Promise.all([...el.querySelectorAll('img')].map(im=>im.decode().catch(()=>{})));
+      const canvas=await html2canvas(el,{scale:2,backgroundColor:'#fff',logging:false,
+        ignoreElements:x=>document.body.contains(x)&&!stage.contains(x)&&!x.contains(stage)});
+      q.png=canvas.toDataURL('image/png');
+    } finally { stage.innerHTML=''; q.job=null; }
+    return q;
+  };
+  q.job=pngLock=pngLock.catch(()=>{}).then(run);
+  return q.job;
+}
+const fileName=(q,ext)=>`PTG_HPOE_${current.inp.code||'Can'}_${q?q.m.key:'Ca7PTTT'}.${ext}`.replace(/[^\w.\-]/g,'_');
+function download(blob,name){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+}
+async function busy(btn, fn){
+  const old=btn.textContent; btn.disabled=true; btn.textContent='Đang tạo…';
+  try{ await fn(); }catch(e){ setMsg('Lỗi tạo file: '+e.message,'err'); }
+  finally{ btn.textContent=old; btn.disabled=false; }
+}
+function pngFile(q){ const b=atob(q.png.split(',')[1]), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return new File([u],fileName(q,'png'),{type:'image/png'}); }
+$('bPng').addEventListener('click', async()=>{
+  if(!current) return; const c=current, qs=c.quotes, btn=$('bPng');
+  if(navigator.canShare && qs.every(q=>q.png)){
+    const files=qs.map(pngFile);
+    if(navigator.canShare({files})){
+      try{ await navigator.share({files}); }catch(e){ if(e.name!=='AbortError') setMsg('Không mở được bảng chia sẻ: '+e.message,'err'); }
+      return;
+    }
+  }
+  const share=!!navigator.canShare;
+  await busy(btn, async()=>{ for(const q of qs){ await makePng(q);
+    if(!share){ download(await (await fetch(q.png)).blob(), fileName(q,'png')); await new Promise(r=>setTimeout(r,700)); } } });
+  if(share&&current===c) setMsg('Ảnh đã sẵn sàng – bấm lại "Lưu ảnh" để lưu vào album.','warn');
+});
+
+/* ================= EXCEL ================= */
+let logoB64=null;
+async function getLogo(){ if(logoB64) return logoB64;
+  const b=await (await fetch('logo.png')).blob();
+  logoB64=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(b); });
+  return logoB64; }
+const FILL=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+const BORDER={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}};
+const NUM='#,##0', PCT='0.0%';
+function addSheet(wb, q, logoId){
+  const i=q.inp, m=q.m;
+  const ws=wb.addWorksheet(m.key,{views:[{showGridLines:false}],
+    pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.4,header:.2,footer:.2}}});
+  ws.columns=[{width:2},{width:9},{width:44},{width:14},{width:12},{width:22}];
+  ws.properties.defaultRowHeight=20;
+  const F=(o={})=>({name:'Play',size:12,...o});
+  const put=(addr,v,st={})=>{ const c=ws.getCell(addr); c.value=v; c.font=F(st.font); if(st.fill) c.fill=FILL(st.fill);
+    if(st.fmt) c.numFmt=st.fmt; c.alignment={vertical:'middle',wrapText:true,horizontal:st.h||'left'}; if(st.b) c.border=BORDER; return c; };
+  const merge=(a,b,v,st)=>{ ws.mergeCells(`${a}:${b}`); put(a,v,st); if(st&&st.b){ const [c1,r1]=[a.charCodeAt(0),+a.slice(1)], [c2,r2]=[b.charCodeAt(0),+b.slice(1)];
+    for(let rr=r1;rr<=r2;rr++) for(let cc=c1;cc<=c2;cc++) ws.getCell(String.fromCharCode(cc)+rr).border=BORDER; } };
+  ws.addImage(logoId,{tl:{col:1.1,row:0.15},ext:{width:120,height:103}});
+  merge('C1','F1','PHIẾU BÁO GIÁ DỰ KIẾN',{font:{size:22,bold:true},h:'center'});
+  merge('C2','F2','Dự án Happy One Elite',{font:{size:14,bold:true},h:'center'});
+  merge('C3','F3',`Ngày phát hành: ${PHAT_HANH} · Ngày lập phiếu: ${ddmmyyyy(new Date())}`,{font:{italic:true},h:'center'});
+  ws.getRow(1).height=34; ws.getRow(2).height=24; ws.getRow(3).height=22; ws.getRow(4).height=10;
+  merge('B5','F5','PHƯƠNG THỨC THANH TOÁN: '+mLabel(m),{font:{bold:true,size:13,color:{argb:'FFFFFFFF'}},fill:'FF074F6A',h:'center'});
+  let R=7;
+  put('B'+R,'I. THÔNG TIN CHUNG',{font:{bold:true,color:{argb:'FFFF0000'}}}); R++;
+  const gen=[['TÊN KH:',i.kh],['TÊN CVTV:',i.cvtv],['TÊN ĐẠI LÝ:',i.daily],['MÃ SP:',i.code],['LOẠI SP:',i.type],
+    ['TẦNG / VỊ TRÍ:',[i.tang,i.vitri].filter(Boolean).join(' / ')],['HƯỚNG / VIEW:',[i.huong,i.view].filter(Boolean).join(' / ')],
+    ['DT TIM TƯỜNG / DTTT / DTSV:',`${m2(i.area)} / ${i.dttt?m2(i.dttt):'—'} / ${m2(i.dtsv)} m²`],['ĐƠN GIÁ:',i.unit],['GIÁ BÁN:',q.D10]];
+  for(const [k,v] of gen){ merge('B'+R,'C'+R,k,{font:{bold:true},h:'right'});
+    merge('D'+R,'F'+R,v,{font:{bold:true,color:{argb:'FFFF0000'}},fmt:typeof v==='number'?NUM:undefined}); R++; }
+  merge('B'+R,'F'+R,'Giá bán chưa bao gồm thuế VAT, chưa phí bảo trì, chưa trừ ưu đãi.',{font:{italic:true,size:11}}); R+=2;
+
+  put('B'+R,'II. THÔNG TIN ƯU ĐÃI',{font:{bold:true,color:{argb:'FFFF0000'}}}); R++;
+  const th=(cells)=>{ for(const [a,v] of cells) put(a,v,{font:{bold:true},fill:'FFC1E4F5',h:'center',b:1}); };
+  th([['B'+R,'STT']]); merge('C'+R,'D'+R,'CHÍNH SÁCH ÁP DỤNG',{font:{bold:true},fill:'FFC1E4F5',h:'center',b:1}); th([['E'+R,'TỶ LỆ'],['F'+R,'SỐ TIỀN']]); R++;
+  const ud=[['ƯU ĐÃI KHẢO SÁT NGUYỆN VỌNG – TRỪ VÀO ĐỢT 1 (VBTT)','',i.ksnv||'-'],
+    ['ƯU ĐÃI KHÁCH HÀNG THÂN THIẾT – TRỪ VÀO GIÁ BÁN',i.khtt,i.khtt?q.D10*i.khtt:'-'],
+    ['ƯU ĐÃI MUA SỈ – TRỪ VÀO GIÁ BÁN',i.si,i.si?q.D10*i.si:'-'],
+    ['ƯU ĐÃI THEO TIẾN ĐỘ THANH TOÁN – TRỪ VÀO GIÁ BÁN',typeof m.ck==='number'?m.ck:m.ck,q.ckT?q.D10*q.ckT:'-']];
+  ud.forEach(([t,p,a],k)=>{ put('B'+R,k+1,{h:'center',b:1}); merge('C'+R,'D'+R,t,{b:1});
+    put('E'+R,p,{fill:'FFFAE2D5',h:'center',b:1,fmt:PCT}); put('F'+R,a,{fill:'FFFAE2D5',h:'right',b:1,fmt:NUM}); R++; });
+  R++;
+  for(const [t,v] of [['TỔNG ƯU ĐÃI',q.uuDai],['TỔNG GIÁ SAU TRỪ ƯU ĐÃI',q.P],['THUẾ VAT TẠM TÍNH',q.vat],['PHÍ BẢO TRÌ',q.kpbt],['TỔNG GIÁ CHƯA PHÍ BẢO TRÌ',q.T],['TỔNG GIÁ GỒM PHÍ BẢO TRÌ',q.TT]]){
+    merge('B'+R,'D'+R,t,{font:{bold:true,size:13,color:{argb:'FF074F6A'}},h:'center',b:1});
+    merge('E'+R,'F'+R,Math.round(v),{font:{bold:true,size:13,color:{argb:'FF074F6A'}},fill:'FFFAE2D5',h:'right',b:1,fmt:NUM}); R++; }
+  merge('B'+R,'F'+R,'Tổng giá đã bao gồm thuế VAT, phí bảo trì.',{font:{italic:true,size:11}}); R+=2;
+
+  const head=()=>{ th([['B'+R,'ĐỢT'],['C'+R,'THỜI GIAN DỰ KIẾN'],['D'+R,'NGÀY'],['E'+R,'TỶ LỆ'],['F'+R,'SỐ TIỀN']]); R++; };
+  const color=w=>w==='nh'?'FFFF0000':w==='cdt'?'FF3A7D22':'FF000000';
+  const line=(no,time,date,p,amt,w)=>{ const c={color:{argb:color(w)}};
+    put('B'+R,no,{h:'center',b:1}); put('C'+R,time,{b:1,font:c}); put('D'+R,date,{h:'center',b:1});
+    put('E'+R,p,{fill:'FFFAE2D5',h:'center',b:1,fmt:PCT,font:c}); put('F'+R,amt==null?'':Math.round(amt),{fill:'FFFAE2D5',h:'right',b:1,fmt:NUM,font:c});
+    if(String(time).includes('\n')) ws.getRow(R).height=34; R++; };
+  const totalLine=(t,p,amt)=>{ merge('B'+R,'D'+R,t,{font:{bold:true,size:13,color:{argb:'FF074F6A'}},h:'center',b:1});
+    put('E'+R,p,{font:{bold:true,size:13,color:{argb:'FF074F6A'}},fill:'FFFAE2D5',h:'center',b:1,fmt:PCT});
+    put('F'+R,Math.round(amt),{font:{bold:true,size:13,color:{argb:'FF074F6A'}},fill:'FFFAE2D5',h:'right',b:1,fmt:NUM}); R++; };
+
+  put('B'+R,'III. TIẾN ĐỘ THANH TOÁN GIAI ĐOẠN VBTT',{font:{bold:true,color:{argb:'FFFF0000'}}}); R++; head();
+  for(const v of q.vb){ line('Đợt '+v.no,v.time,v.date,v.p,v.amt,'kh');
+    if(v.ksnv){ line('','Trừ ưu đãi khảo sát nguyện vọng','','',-v.ksnv,'kh'); line('',`Thực thanh toán Đợt ${v.no}`,'','',v.amt-v.ksnv,'kh'); } }
+  totalLine(q.ksnv?'TỔNG THANH TOÁN (ĐÃ TRỪ KSNV)':'TỔNG THANH TOÁN',q.vbP,q.vbPay); R++;
+
+  put('B'+R,'IV. TIẾN ĐỘ THANH TOÁN GIAI ĐOẠN HĐMB',{font:{bold:true,color:{argb:'FFFF0000'}}}); R++; head();
+  for(const row of q.rows){
+    if(row.subs){
+      row.subs.forEach((s,j)=>line(j?'':'Đợt '+row.no, (j?'':row.time+'\n')+s.label+(s.who!=='kh'&&!s.label.includes(WHO[s.who])?' – '+WHO[s.who]:''), j?'':row.date, s.p==null?'':s.p, s.amt, s.who));
+      if(row.first) line('', `Tổng thanh toán Đợt ${row.no} (khách hàng)`, '', '', row.subs.filter(s=>s.who!=='cdt').reduce((a,s)=>a+s.amt,0),'kh');
+    } else line('Đợt '+row.no, row.time+(row.who!=='kh'?'\n'+WHO[row.who]:''), row.date, row.p, row.amt, row.who);
+  }
+  totalLine(q.ksnv?'TỔNG THANH TOÁN (VBTT + HĐMB, ĐÃ TRỪ KSNV)':'TỔNG THANH TOÁN (VBTT + HĐMB)',q.totP,q.totAmt); R++;
+  if(m.loan){ put('C'+R,'CĐT tạm ứng',{font:{color:{argb:'FF3A7D22'}}}); put('D'+R,'Ngân hàng giải ngân',{font:{color:{argb:'FFFF0000'}}}); merge('E'+R,'F'+R,'Khách hàng thanh toán'); R+=2; }
+  merge('B'+R,'F'+R,'Phiếu báo giá mang tính tham khảo, theo chính sách dự kiến của CĐT; giá và tiến độ chính thức theo thông báo của CĐT.',{font:{italic:true,size:11}});
+  ws.pageSetup.printArea=`A1:F${R}`;
+}
+$('bXls').addEventListener('click', ()=>{
+  if(!current) return; const c=current;
+  busy($('bXls'), async()=>{
+    const wb=new ExcelJS.Workbook(); wb.creator='Văn Thắng Real Estate';
+    const logoId=wb.addImage({base64:await getLogo(),extension:'png'});
+    for(const q of c.quotes) addSheet(wb,q,logoId);
+    const buf=await wb.xlsx.writeBuffer();
+    download(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fileName(c.all?null:c.quotes[0],'xlsx'));
+  });
+});
+update();
+}
+</script>
+</body>
+</html>

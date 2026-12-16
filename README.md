@@ -1,1 +1,25 @@
-# HappyOneElite
+# Phiếu báo giá dự kiến Happy One Elite
+
+Web tính PTG dự kiến theo file **FINAL-HPOEL_PTG.xlsx** của CĐT (phát hành 11/11/2026). Không có giỏ hàng: nhập **diện tích tim tường** và **đơn giá** → web ra giá bán (= DT tim tường × đơn giá) và phiếu theo phương thức đã chọn.
+
+## Cách dùng
+1. Nhập mã SP, loại SP, diện tích tim tường, đơn giá (đ/m², chưa VAT).
+2. Chọn phương thức thanh toán (1 trong 7, hoặc "Cả 7 phương thức").
+3. Chọn ưu đãi KSNV, khách hàng thân thiết, mua sỉ.
+4. Bấm **Lưu ảnh** hoặc **Tải Excel**.
+
+## 7 phương thức (theo file CĐT)
+| Phương thức | CK theo TĐTT |
+|---|---|
+| Không vay – Chuẩn | 2% |
+| Không vay – Linh hoạt | 0% |
+| Không vay – Nhanh 40% | 6% |
+| Không vay – Nhanh 65% | 10% |
+| Không vay – Nhanh 90% | 17% |
+| Có vay – Đối ứng | HTLS 24 tháng |
+| Có vay – Linh hoạt | HTLS 24 tháng |
+
+Công thức: Tổng ưu đãi = Giá bán × (KHTT + mua sỉ + CK TĐTT). VAT = 10% giá sau ưu đãi, KPBT = 2%. Giai đoạn VBTT tính trên giá sau ưu đãi (chưa VAT); giai đoạn HĐMB tính trên giá gồm VAT, đợt ký HĐMB thu thêm VAT của giai đoạn VBTT; KPBT thu khi bàn giao. Ưu đãi KSNV trừ thẳng vào Đợt 1 giai đoạn VBTT (không làm đổi VAT).
+
+## Sửa chính sách
+Khi CĐT ra chính sách chính thức: sửa bảng `METHODS` ở đầu phần script trong `index.html` (tỷ lệ từng đợt, CK), và `PHAT_HANH`, `DEF_VBTT`, `DEF_HDMB`, `DEF_BG` (ngày mặc định).
