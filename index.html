@@ -26,6 +26,7 @@ select:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .msg.err{color:#b00020}.msg.ok{color:#1b7a3a}.msg.warn{color:#9a6400}
 details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0}
+.sumv{font-weight:400;color:#8a7a55;font-size:12.5px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
 @media(max-width:480px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
@@ -47,7 +48,7 @@ button:not(:disabled):active{background:var(--brand2)}
 #stage{position:fixed;left:-20000px;top:0}
 
 /* ===== Phiếu: khổ A4 (900 × 1273 px) ===== */
-.ptg{width:900px;height:1273px;background:#fff;color:#2e2619;font-family:Play,Arial,sans-serif;font-size:12.5px;padding:22px 30px 18px;display:flex;flex-direction:column}
+.ptg{width:900px;background:#fff;color:#2e2619;font-family:Play,Arial,sans-serif;font-size:12.5px;padding:22px 30px 18px;display:flex;flex-direction:column}
 .ptg .hd{display:flex;align-items:center;border-bottom:2px solid #cdb274;padding-bottom:8px}
 .ptg .hd img{width:84px;height:auto}
 .ptg .hd .tt{flex:1;text-align:center;padding-right:84px}
@@ -57,7 +58,7 @@ button:not(:disabled):active{background:var(--brand2)}
 .ptg .sec{color:#9a7b38;font-weight:700;font-size:13.5px;margin:7px 0 3px;letter-spacing:.02em}
 .ptg .two{display:grid;grid-template-columns:37% 1fr;gap:14px}
 .ptg table{width:100%;border-collapse:collapse;table-layout:fixed}
-.ptg td,.ptg th{border:1px solid #d9c89e;padding:1.6px 6px;vertical-align:middle;line-height:1.16}
+.ptg td,.ptg th{border:1px solid #d9c89e;padding:calc(1.6px + var(--ex,0px)) 6px;vertical-align:middle;line-height:1.16}
 .ptg th{background:#f1e5c6;font-weight:700;text-align:center;color:#3b2f17}
 .ptg .v{background:#fdfaf2}
 .ptg .k{background:#f8f1df;font-weight:700}
@@ -69,7 +70,6 @@ button:not(:disabled):active{background:var(--brand2)}
 .ptg .nh{color:#d00000}.ptg .cdt{color:#2f7d1e}
 .ptg .note{font-size:11.5px;font-style:italic;margin-top:6px;line-height:1.35}
 .ptg .lg{font-size:11.5px;display:flex;gap:16px;margin-top:5px}
-.ptg .fill{flex:1}
 .ptg .ft{border-top:1px solid #cdb274;padding-top:5px;font-size:11px;color:#8a7a5a;text-align:center}
 </style>
 </head>
@@ -91,10 +91,8 @@ button:not(:disabled):active{background:var(--brand2)}
         <input id="unit" inputmode="decimal" placeholder="Ví dụ: 62,5"></div>
       <div><label for="dttt">Diện tích thông thủy (m²)</label>
         <input id="dttt" inputmode="decimal" placeholder="Không bắt buộc"></div>
-      <div><label for="dtsv">Diện tích sân vườn (m²)</label>
-        <input id="dtsv" inputmode="decimal" placeholder="Nếu có"></div>
     </div>
-    <div class="hint">Chọn loại sản phẩm thì diện tích tim tường tự điền theo mặc định, có thể sửa lại.</div>
+    <div class="hint">Chọn loại sản phẩm thì diện tích tự điền theo mặc định (thông thủy = tim tường − 4 m² với 1PN, − 6 m² với 2PN), có thể sửa lại.</div>
     <div id="price" class="price">Nhập diện tích và đơn giá để ra giá bán</div>
     <div id="msg" class="msg"></div>
 
@@ -107,15 +105,21 @@ button:not(:disabled):active{background:var(--brand2)}
         <input id="mbX" inputmode="decimal" placeholder="%" hidden></div></div>
       <div><label for="ksnv">Ưu đãi khảo sát nguyện vọng</label>
         <select id="ksnv"><option value="50000000">50.000.000</option><option value="37500000" selected>37.500.000</option><option value="25000000">25.000.000</option><option value="12500000">12.500.000</option><option value="0">Không áp dụng</option></select></div>
-      <div><label for="khtt">Ưu đãi khách hàng thân thiết</label>
-        <select id="khtt"><option value="0">Không áp dụng</option><option value="0.005">0,5% (sở hữu 1 SP)</option><option value="0.0075">0,75% (2–3 SP)</option><option value="0.01">1,0% (4–5 SP)</option><option value="0.015">1,5% (6+ SP)</option></select></div>
       <div><label for="pql">Ưu đãi phí quản lý</label>
         <select id="pql"><option value="1">Tặng 12 tháng (20.000đ × DTTT × 12)</option><option value="0">Không áp dụng</option></select></div>
-      <div><label for="datcho">Tiền đặt chỗ (VND)</label>
-        <input id="datcho" inputmode="numeric" value="50.000.000"></div>
-      <div><label for="si">Ưu đãi mua sỉ</label>
-        <select id="si"><option value="0">Không áp dụng</option><option value="0.005">0,5% (2 SP)</option><option value="0.01">1,0% (3–4 SP)</option><option value="0.015">1,5% (5–6 SP)</option><option value="0.02">2,0% (7+ SP)</option></select></div>
     </div>
+
+    <details id="moreOpt">
+      <summary>Đặt chỗ · Mua sỉ · Khách hàng thân thiết <span id="moreSum" class="sumv"></span></summary>
+      <div class="grid2">
+        <div><label for="datcho">Tiền đặt chỗ (VND)</label>
+          <input id="datcho" inputmode="numeric" value="50.000.000"></div>
+        <div><label for="si">Ưu đãi mua sỉ</label>
+          <select id="si"><option value="0">Không áp dụng</option><option value="0.005">0,5% (2 SP)</option><option value="0.01">1,0% (3–4 SP)</option><option value="0.015">1,5% (5–6 SP)</option><option value="0.02">2,0% (7+ SP)</option></select></div>
+        <div><label for="khtt">Ưu đãi khách hàng thân thiết</label>
+          <select id="khtt"><option value="0">Không áp dụng</option><option value="0.005">0,5% (sở hữu 1 SP)</option><option value="0.0075">0,75% (2–3 SP)</option><option value="0.01">1,0% (4–5 SP)</option><option value="0.015">1,5% (6+ SP)</option></select></div>
+      </div>
+    </details>
 
     <details>
       <summary>Tùy chọn thêm (không bắt buộc)</summary>
@@ -162,7 +166,7 @@ button:not(:disabled):active{background:var(--brand2)}
    ===================================================================== */
 // Phiên bản web: mỗi lần sửa web, đổi chuỗi này VÀ nội dung file version.txt cho giống nhau
 // → điện thoại đang mở bản cũ tự tải lại bản mới (trong vòng 30 giây hoặc khi mở lại trang).
-const VERSION = '20261216d';
+const VERSION = '20261216e';
 const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
@@ -216,7 +220,7 @@ function readInput(){
   return {
     code:$('code').value.trim().toUpperCase(), type:$('type').value,
     area, unitTr, price: area&&unitTr ? Math.round(area*unitTr*1e6) : null,
-    dttt:num($('dttt').value), dtsv:num($('dtsv').value),
+    dttt:num($('dttt').value),
     ksnv:+$('ksnv').value, mb, pql:$('pql').value==='1',
     datCho:+String($('datcho').value).replace(/\D/g,'')||0, khtt:+$('khtt').value, si:+$('si').value,
     dVbtt:parseDate($('dVbtt').value||DEF_VBTT), dHdmb:parseDate($('dHdmb').value||DEF_HDMB),
@@ -271,7 +275,6 @@ function quote(inp, m){
 function infoRows(q){
   const i=q.inp, out=[['Mã căn',i.code||''],['Loại sản phẩm',i.type],['DT tim tường',m2(i.area)+' m²']];
   if(i.dttt) out.push(['DT thông thủy',m2(i.dttt)+' m²']);
-  if(i.dtsv) out.push(['DT sân vườn',m2(i.dtsv)+' m²']);
   out.push(['Đơn giá',dec(i.unitTr)+' triệu/m²'],['Giá bán (chưa VAT)',money(q.D10)]);
   return out;
 }
@@ -350,7 +353,7 @@ function sheetHTML(q){
   }
   h+=`<tr class="tot"><td colspan="3">TỔNG THANH TOÁN${q.ksnv?' (ĐÃ TRỪ ƯU ĐÃI KSNV)':''}</td><td class="c">${pct(q.totP)}</td><td class="r">${money(q.totAmt)}</td></tr></table>`;
   if(m.loan) h+=`<div class="lg">${m.key==='VAYLINHHOAT'?'<span class="cdt">■ CĐT tạm ứng</span>':''}<span class="nh">■ Ngân hàng giải ngân</span><span>■ Khách hàng thanh toán</span></div>`;
-  h+=`<div class="note">${notesOf(q).map(x=>'• '+esc(x)).join('<br>')}</div><div class="fill"></div>
+  h+=`<div class="note">${notesOf(q).map(x=>'• '+esc(x)).join('<br>')}</div>
   <div class="ft">Happy One Elite · Văn Thắng Real Estate</div></div>`;
   return h;
 }
@@ -360,8 +363,14 @@ const sel=$('method');
 sel.innerHTML = METHODS.map(m=>`<option value="${m.key}">${mLabel(m)}${typeof m.ck==='number'?` (CK ${pct(m.ck)})`:` (${m.ck})`}</option>`).join('')
   + `<option value="${ALL}">Cả 7 phương thức</option>`;
 $('type').innerHTML = TYPES.map(([t,a])=>`<option value="${t}">${t}${a?` – ${a} m²`:''}</option>`).join('');
-const setArea=()=>{ const a=TYPES.find(t=>t[0]===$('type').value)?.[1]; if(a) $('area').value=a; };
-$('type').addEventListener('change',setArea); setArea();
+// DT thông thủy mặc định = tim tường − 4 m² (1PN) / − 6 m² (2PN); sửa tay thì giữ nguyên
+let ttManual=false;
+const ttOffset=()=>{ const t=$('type').value; return t.startsWith('1PN')?4 : (t.startsWith('2PN')?6 : null); };
+const setTT=()=>{ if(ttManual) return; const a=num($('area').value), o=ttOffset();
+  $('dttt').value = a&&o!==null&&a>o ? String(Math.round((a-o)*100)/100).replace('.',',') : ''; };
+$('dttt').addEventListener('input',()=>{ ttManual=$('dttt').value.trim()!==''; if(!ttManual) setTT(); });
+const setArea=()=>{ const a=TYPES.find(t=>t[0]===$('type').value)?.[1]; if(a) $('area').value=a; ttManual=false; setTT(); };
+$('type').addEventListener('change',setArea); $('area').addEventListener('input',setTT); setArea();
 $('mb').addEventListener('change',()=>{ $('mbX').hidden=$('mb').value!=='x'; if(!$('mbX').hidden) $('mbX').focus(); });
 $('datcho').addEventListener('blur',()=>{ const v=+$('datcho').value.replace(/\D/g,''); $('datcho').value=v?v.toLocaleString('de-DE'):'0'; });
 $('dVbtt').value=DEF_VBTT; $('dHdmb').value=DEF_HDMB; $('bgiao').placeholder=DEF_BG;
@@ -373,6 +382,8 @@ for(const el of document.querySelectorAll('main input, main select')) el.addEven
 
 function update(){
   const inp=readInput();
+  $('moreSum').textContent='('+[inp.datCho?'đặt chỗ '+money(inp.datCho):'không đặt chỗ',
+    inp.si?'sỉ '+pct(inp.si):'', inp.khtt?'KHTT '+pct(inp.khtt):''].filter(Boolean).join(' · ')+')';
   const ok=inp.price!=null;
   $('bPng').disabled=$('bXls').disabled=!ok;
   if(!ok){
@@ -407,12 +418,21 @@ function update(){
   renderPreview(current);
 }
 
+/* Giãn hàng theo khoảng trống: tối đa A4 (1273px), dư thì cắt đi */
+const A4H=1273, EX_MAX=3.5;
+function layoutSheet(el){
+  el.style.setProperty('--ex','0px');
+  const h=el.offsetHeight, n=el.querySelectorAll('tr').length||1;
+  let ex=Math.max(0,Math.min(EX_MAX,(A4H-h)/(2*n)));
+  el.style.setProperty('--ex',ex.toFixed(2)+'px');
+  while(ex>0 && el.offsetHeight>A4H){ ex=Math.max(0,ex-0.25); el.style.setProperty('--ex',ex.toFixed(2)+'px'); }
+}
 async function renderPreview(c){
   const tok=++renderTok, box=$('preview');
   $('previewCard').hidden=false;
   box.innerHTML=c.quotes.map((q,k)=>`<div class="pv">${c.all?`<h3>${mLabel(q.m)}</h3>`:''}<div class="pvbox" id="pv${k}"><div>${sheetHTML(q)}</div></div></div>`).join('');
   const fit=()=>{ for(let k=0;k<c.quotes.length;k++){ const b=$('pv'+k); if(!b||b.classList.contains('img')) continue;
-    const inner=b.firstElementChild, s=b.clientWidth/900; inner.style.transform=`scale(${s})`; b.style.height=inner.offsetHeight*s+'px'; } };
+    const inner=b.firstElementChild, s=b.clientWidth/900; layoutSheet(inner.firstElementChild); inner.style.transform=`scale(${s})`; b.style.height=inner.offsetHeight*s+'px'; } };
   fit(); window.onresize=fit;
   if(document.fonts) await document.fonts.ready; fit();
   await new Promise(r=>setTimeout(r,300));
@@ -439,6 +459,7 @@ function makePng(q){
     try{
       const el=stage.firstElementChild;
       await Promise.all([...el.querySelectorAll('img')].map(im=>im.decode().catch(()=>{})));
+      layoutSheet(el);
       const canvas=await html2canvas(el,{scale:2,backgroundColor:'#fff',logging:false,
         ignoreElements:x=>document.body.contains(x)&&!stage.contains(x)&&!x.contains(stage)});
       q.png=canvas.toDataURL('image/png');
