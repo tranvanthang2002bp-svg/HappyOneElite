@@ -167,7 +167,7 @@ button:not(:disabled):active{background:var(--brand2)}
    ===================================================================== */
 // Phiên bản web: mỗi lần sửa web, đổi chuỗi này VÀ nội dung file version.txt cho giống nhau
 // → điện thoại đang mở bản cũ tự tải lại bản mới (trong vòng 30 giây hoặc khi mở lại trang).
-const VERSION = '20261216f';
+const VERSION = '20261217a';
 const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
@@ -291,7 +291,7 @@ function promoRows(q){
 function notesOf(q){
   const m=q.m, n=[];
   if(m.key==='VAYLINHHOAT') n.push('CĐT tạm ứng 10% khi ký HĐMB, khách hàng hoàn ứng cho CĐT ở các đợt sau; phần tạm ứng không cộng vào tổng thanh toán.');
-  if(m.loan) n.push('Hỗ trợ lãi suất và ân hạn gốc 100% trong 24 tháng; lãi suất tạm tính 12%/năm.');
+  if(m.loan) n.push('Hỗ trợ lãi suất và ân hạn gốc 24 tháng, 3 năm sau hỗ trợ lãi suất vượt 10%.');
   n.push('Giai đoạn VBTT tính trên giá chưa VAT; giai đoạn HĐMB tính trên giá gồm VAT. Kinh phí bảo trì 2% thanh toán khi bàn giao nhà.');
   n.push('Phiếu báo giá mang tính tham khảo theo chính sách dự kiến của CĐT; giá và tiến độ chính thức theo thông báo của CĐT.');
   return n;
