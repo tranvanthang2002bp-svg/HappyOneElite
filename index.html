@@ -167,7 +167,7 @@ button:not(:disabled):active{background:var(--brand2)}
    ===================================================================== */
 // Phiên bản web: mỗi lần sửa web, đổi chuỗi này VÀ nội dung file version.txt cho giống nhau
 // → điện thoại đang mở bản cũ tự tải lại bản mới (trong vòng 30 giây hoặc khi mở lại trang).
-const VERSION = '20261217a';
+const VERSION = '20261217b';
 const DEF_VBTT = '2027-01-15', DEF_HDMB = '2027-06-30', DEF_BG = 'Quý 3.2029';
 const CAT_NOC = 14;           // đợt 14 giai đoạn HĐMB = cất nóc
 const VAT = 0.10, KPBT = 0.02;
@@ -190,9 +190,10 @@ const METHODS = [
   {key:'VAYDOIUNG',g:'CÓ VAY',   n:'ĐỐI ỨNG',   ck:'HTLS 24 tháng', vbtt:[.05,.05], loan:true,
    h:{1:.05, 2:[.35,'nh'], 14:.10, 18:[.10,'nh']}, bg:[[.20,'nh'],.05], gcn:[.05,'nh']},
   {key:'VAYLINHHOAT',g:'CÓ VAY', n:'LINH HOẠT', ck:'HTLS 24 tháng', vbtt:[.05,.05], loan:true,
-   h:{1:[.10,'cdt'], 2:[.45,'nh'], 3:[.025,'hu'], 4:[.025,'hu'], 14:.05, 15:[.025,'hu'], 16:[.025,'hu']}, bg:[.25], gcn:.05},
+   h:{1:[.10,'cdt'], 2:[.45,'nh'], 3:[.025,'hu'], 4:[.025,'hu'], 14:.05, 15:[.025,'hu'], 16:[.025,'hu']}, bg:[[.25,'tu']], gcn:.05},
 ];
-const WHO = {kh:'', nh:'Ngân hàng giải ngân', cdt:'CĐT tạm ứng', hu:'Khách hàng hoàn ứng CĐT'};
+const WHO = {kh:'', nh:'Ngân hàng giải ngân', cdt:'CĐT tạm ứng', hu:'Khách hàng hoàn ứng CĐT',
+  tu:'Khách hàng tự thanh toán hoặc vay ngân hàng tùy khả năng tài chính khi nhận nhà'};
 const ALL='ALL';
 
 /* ================= TIỆN ÍCH ================= */
@@ -251,6 +252,8 @@ function quote(inp, m){
   rows.push({no, time:'Ký HĐMB', date:mmyyyy(inp.dHdmb),
     subs:[{label:'VAT giai đoạn VBTT', p:null, amt:vbAmt*VAT, who:'kh'},
           ...(h1?[{label:'Thanh toán ký HĐMB', p:h1.p, amt:T*h1.p, who:h1.who}]:[])]});
+  // tổng khách hàng đóng Đợt 1 HĐMB (VAT giai đoạn VBTT + thanh toán ký HĐMB; không tính phần CĐT tạm ứng)
+  if(rows[0].subs.length>1) rows[0].khTot=rows[0].subs.filter(x=>x.who!=='cdt'&&x.who!=='nh').reduce((a,x)=>a+x.amt,0);
   for(let k=2;k<=24;k++){
     if(m.h[k]==null) continue;
     const x=part(m.h[k]); no++;
@@ -341,13 +344,14 @@ function sheetHTML(q){
    <tr class="grp"><td colspan="5">GIAI ĐOẠN HĐMB – tính trên giá gồm VAT</td></tr>`;
   for(const row of q.rows){
     if(row.subs){
-      const n=row.subs.length;
+      const n=row.subs.length+(row.khTot!=null?1:0);
       row.subs.forEach((s,j)=>{
         h+=`<tr>${j?'':`<td class="c" rowspan="${n}">Đợt ${row.no}</td>`}
           <td class="${cls(s.who)}">${j?'':`${row.time}: `}<span class="sm">${s.label}</span></td>
           ${j?'':`<td class="c" rowspan="${n}">${esc(row.date)}</td>`}
-          <td class="c v ${cls(s.who)}">${s.p!=null?pct(s.p):''}</td><td class="r ${s.p>=BIG&&!s.kp?'hi':'v'} ${cls(s.who)}">${money(s.amt)}</td></tr>`;
+          <td class="c v ${cls(s.who)}">${s.p!=null?pct(s.p):''}</td><td class="r ${s.p>=BIG&&!s.kp&&s.who!=='cdt'?'hi':'v'} ${cls(s.who)}">${money(s.amt)}</td></tr>`;
       });
+      if(row.khTot!=null) h+=`<tr class="b"><td>Tổng khách hàng đóng Đợt ${row.no}</td><td class="v"></td><td class="r hi">${money(row.khTot)}</td></tr>`;
     } else {
       h+=`<tr><td class="c">Đợt ${row.no}</td><td class="${cls(row.who)}">${row.time}${wl(row)}</td><td class="c">${esc(row.date)}</td>
         <td class="c v ${cls(row.who)}">${pct(row.p)}</td><td class="r ${row.p>=BIG?'hi':'v'} ${cls(row.who)}">${money(row.amt)}</td></tr>`;
@@ -569,7 +573,8 @@ function addSheet(wb, q, logoId){
   sum('Tổng giai đoạn VBTT'+(q.ksnv?' (đã trừ KSNV)':''),q.vbP,q.vbPay,{fill:C.hl,font:{bold:true}});
   grp('GIAI ĐOẠN HĐMB – tính trên giá gồm VAT');
   for(const row of q.rows){
-    if(row.subs) row.subs.forEach((s,j)=>{ line(j?'':'Đợt '+row.no,(j?'':row.time+': ')+s.label,j?'':row.date,s.p==null?'':s.p,s.amt,s.who); if(s.p>=BIG&&!s.kp) ws.getCell('E'+(R-1)).fill=FILL(C.hi); });
+    if(row.subs){ row.subs.forEach((s,j)=>{ line(j?'':'Đợt '+row.no,(j?'':row.time+': ')+s.label,j?'':row.date,s.p==null?'':s.p,s.amt,s.who); if(s.p>=BIG&&!s.kp&&s.who!=='cdt') ws.getCell('E'+(R-1)).fill=FILL(C.hi); });
+      if(row.khTot!=null){ line('',`Tổng khách hàng đóng Đợt ${row.no}`,'','',row.khTot,'kh'); ws.getCell('B'+(R-1)).font=F({bold:true}); ws.getCell('E'+(R-1)).font=F({bold:true}); ws.getCell('E'+(R-1)).fill=FILL(C.hi); } }
     else { line('Đợt '+row.no,row.time+(row.who!=='kh'?` (${WHO[row.who]})`:''),row.date,row.p,row.amt,row.who); if(row.p>=BIG) ws.getCell('E'+(R-1)).fill=FILL(C.hi); }
   }
   sum('TỔNG THANH TOÁN'+(q.ksnv?' (ĐÃ TRỪ ƯU ĐÃI KSNV)':''),q.totP,q.totAmt,{fill:C.brand,font:{bold:true,color:{argb:C.white}}});
